@@ -1,0 +1,18 @@
+{
+ "BTC_15m": "LONG",
+ "BTC_1h": "LONG",
+ "ETH_15m": "LONG",
+ "ETH_1h": null,
+ "SOL_15m": "LONG",
+ "SOL_1h": null,
+ "AAVE_15m": "LONG",
+ "AAVE_1h": null,
+ "NEAR_15m": "LONG",
+ "NEAR_1h": null,
+ "XRP_15m": "LONG",
+ "XRP_1h": null,
+ "DOGE_15m": "LONG",
+ "DOGE_1h": null,
+ "LINK_15m": "LONG",
+ "LINK_1h": "LONG"
+}
