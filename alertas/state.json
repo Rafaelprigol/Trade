@@ -7,12 +7,12 @@
  "SOL_1h": null,
  "AAVE_15m": null,
  "AAVE_1h": null,
- "NEAR_15m": "LONG",
+ "NEAR_15m": null,
  "NEAR_1h": null,
  "XRP_15m": null,
  "XRP_1h": null,
  "DOGE_15m": null,
  "DOGE_1h": null,
  "LINK_15m": null,
- "LINK_1h": null
+ "LINK_1h": "SHORT"
 }
