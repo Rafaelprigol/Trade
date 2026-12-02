@@ -1,10 +1,10 @@
 {
  "BTC_15m": null,
  "BTC_1h": null,
- "ETH_15m": null,
+ "ETH_15m": "LONG",
  "ETH_1h": null,
  "SOL_15m": null,
- "SOL_1h": "SHORT",
+ "SOL_1h": null,
  "AAVE_15m": null,
  "AAVE_1h": null,
  "NEAR_15m": null,
@@ -14,5 +14,5 @@
  "DOGE_15m": null,
  "DOGE_1h": null,
  "LINK_15m": null,
- "LINK_1h": "SHORT"
+ "LINK_1h": null
 }
