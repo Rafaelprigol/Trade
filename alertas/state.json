@@ -5,7 +5,7 @@
  "ETH_1h": null,
  "SOL_15m": null,
  "SOL_1h": null,
- "AAVE_15m": null,
+ "AAVE_15m": "LONG",
  "AAVE_1h": null,
  "NEAR_15m": null,
  "NEAR_1h": null,
@@ -13,6 +13,6 @@
  "XRP_1h": null,
  "DOGE_15m": null,
  "DOGE_1h": null,
- "LINK_15m": null,
+ "LINK_15m": "LONG",
  "LINK_1h": "SHORT"
 }
