@@ -2,57 +2,57 @@
   "BTC_15m": {
     "action": "NO_SETUP",
     "bias_1h": "NEUTRAL",
-    "signal_15m": "SHORT",
-    "candle_time": 1796597999999,
+    "signal_15m": null,
+    "candle_time": 1796600699999,
     "hour_candle_time": 1796597999999
   },
   "ETH_15m": {
     "action": "NO_SETUP",
     "bias_1h": "NEUTRAL",
-    "signal_15m": "SHORT",
-    "candle_time": 1796597999999,
+    "signal_15m": null,
+    "candle_time": 1796600699999,
     "hour_candle_time": 1796597999999
   },
   "SOL_15m": {
-    "action": "PULLBACK_WAIT",
+    "action": "NO_SETUP",
     "bias_1h": "LONG",
-    "signal_15m": "SHORT",
-    "candle_time": 1796597999999,
+    "signal_15m": null,
+    "candle_time": 1796600699999,
     "hour_candle_time": 1796597999999
   },
   "AAVE_15m": {
-    "action": "PULLBACK_WAIT",
+    "action": "NO_SETUP",
     "bias_1h": "LONG",
-    "signal_15m": "SHORT",
-    "candle_time": 1796597999999,
+    "signal_15m": null,
+    "candle_time": 1796600699999,
     "hour_candle_time": 1796597999999
   },
   "NEAR_15m": {
     "action": "NO_SETUP",
     "bias_1h": "NEUTRAL",
     "signal_15m": "SHORT",
-    "candle_time": 1796597999999,
+    "candle_time": 1796600699999,
     "hour_candle_time": 1796597999999
   },
   "XRP_15m": {
     "action": "NO_SETUP",
     "bias_1h": "NEUTRAL",
     "signal_15m": null,
-    "candle_time": 1796597999999,
+    "candle_time": 1796600699999,
     "hour_candle_time": 1796597999999
   },
   "DOGE_15m": {
     "action": "NO_SETUP",
     "bias_1h": "NEUTRAL",
-    "signal_15m": "SHORT",
-    "candle_time": 1796597999999,
+    "signal_15m": null,
+    "candle_time": 1796600699999,
     "hour_candle_time": 1796597999999
   },
   "LINK_15m": {
     "action": "NO_SETUP",
     "bias_1h": "NEUTRAL",
     "signal_15m": null,
-    "candle_time": 1796597999999,
+    "candle_time": 1796600699999,
     "hour_candle_time": 1796597999999
   }
 }
