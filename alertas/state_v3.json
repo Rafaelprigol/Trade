@@ -1,58 +1,58 @@
 {
   "BTC_15m": {
-    "action": "NEUTRAL_BLOCK",
-    "bias_1h": "NEUTRAL",
+    "action": "WAIT_PULLBACK",
+    "bias_1h": "LONG",
     "signal_15m": "LONG",
-    "candle_time": 1796656499999,
-    "hour_candle_time": 1796655599999
+    "candle_time": 1796660099999,
+    "hour_candle_time": 1796659199999
   },
   "ETH_15m": {
     "action": "NO_SETUP",
-    "bias_1h": "NEUTRAL",
-    "signal_15m": "SHORT",
-    "candle_time": 1796656499999,
-    "hour_candle_time": 1796655599999
+    "bias_1h": "LONG",
+    "signal_15m": null,
+    "candle_time": 1796660099999,
+    "hour_candle_time": 1796659199999
   },
   "SOL_15m": {
     "action": "NO_SETUP",
     "bias_1h": "NEUTRAL",
     "signal_15m": "SHORT",
-    "candle_time": 1796656499999,
-    "hour_candle_time": 1796655599999
+    "candle_time": 1796660099999,
+    "hour_candle_time": 1796659199999
   },
   "AAVE_15m": {
-    "action": "NEUTRAL_BLOCK",
-    "bias_1h": "NEUTRAL",
-    "signal_15m": "LONG",
-    "candle_time": 1796656499999,
-    "hour_candle_time": 1796655599999
+    "action": "NO_SETUP",
+    "bias_1h": "LONG",
+    "signal_15m": null,
+    "candle_time": 1796660099999,
+    "hour_candle_time": 1796659199999
   },
   "NEAR_15m": {
     "action": "NO_SETUP",
     "bias_1h": "NEUTRAL",
     "signal_15m": "SHORT",
-    "candle_time": 1796656499999,
-    "hour_candle_time": 1796655599999
+    "candle_time": 1796660099999,
+    "hour_candle_time": 1796659199999
   },
   "XRP_15m": {
     "action": "NO_SETUP",
-    "bias_1h": "NEUTRAL",
+    "bias_1h": "LONG",
     "signal_15m": null,
-    "candle_time": 1796656499999,
-    "hour_candle_time": 1796655599999
+    "candle_time": 1796660099999,
+    "hour_candle_time": 1796659199999
   },
   "DOGE_15m": {
     "action": "NO_SETUP",
-    "bias_1h": "NEUTRAL",
+    "bias_1h": "LONG",
     "signal_15m": null,
-    "candle_time": 1796656499999,
-    "hour_candle_time": 1796655599999
+    "candle_time": 1796660099999,
+    "hour_candle_time": 1796659199999
   },
   "LINK_15m": {
     "action": "NO_SETUP",
     "bias_1h": "NEUTRAL",
-    "signal_15m": "SHORT",
-    "candle_time": 1796656499999,
-    "hour_candle_time": 1796655599999
+    "signal_15m": null,
+    "candle_time": 1796660099999,
+    "hour_candle_time": 1796659199999
   }
 }
