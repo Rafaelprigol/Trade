@@ -3,56 +3,56 @@
     "action": "NO_SETUP",
     "bias_1h": "NEUTRAL",
     "signal_15m": null,
-    "candle_time": 1796605199999,
-    "hour_candle_time": 1796605199999
+    "candle_time": 1796609699999,
+    "hour_candle_time": 1796608799999
   },
   "ETH_15m": {
     "action": "NO_SETUP",
     "bias_1h": "NEUTRAL",
     "signal_15m": null,
-    "candle_time": 1796605199999,
-    "hour_candle_time": 1796605199999
+    "candle_time": 1796609699999,
+    "hour_candle_time": 1796608799999
   },
   "SOL_15m": {
     "action": "NO_SETUP",
     "bias_1h": "LONG",
     "signal_15m": null,
-    "candle_time": 1796605199999,
-    "hour_candle_time": 1796605199999
+    "candle_time": 1796609699999,
+    "hour_candle_time": 1796608799999
   },
   "AAVE_15m": {
-    "action": "PULLBACK_WAIT",
+    "action": "WAIT_PULLBACK",
     "bias_1h": "LONG",
-    "signal_15m": "SHORT",
-    "candle_time": 1796605199999,
-    "hour_candle_time": 1796605199999
+    "signal_15m": "LONG",
+    "candle_time": 1796609699999,
+    "hour_candle_time": 1796608799999
   },
   "NEAR_15m": {
     "action": "NO_SETUP",
     "bias_1h": "NEUTRAL",
     "signal_15m": "SHORT",
-    "candle_time": 1796605199999,
-    "hour_candle_time": 1796605199999
+    "candle_time": 1796609699999,
+    "hour_candle_time": 1796608799999
   },
   "XRP_15m": {
     "action": "NO_SETUP",
     "bias_1h": "NEUTRAL",
     "signal_15m": null,
-    "candle_time": 1796605199999,
-    "hour_candle_time": 1796605199999
+    "candle_time": 1796609699999,
+    "hour_candle_time": 1796608799999
   },
   "DOGE_15m": {
     "action": "NO_SETUP",
     "bias_1h": "NEUTRAL",
     "signal_15m": null,
-    "candle_time": 1796605199999,
-    "hour_candle_time": 1796605199999
+    "candle_time": 1796609699999,
+    "hour_candle_time": 1796608799999
   },
   "LINK_15m": {
     "action": "NO_SETUP",
     "bias_1h": "NEUTRAL",
     "signal_15m": null,
-    "candle_time": 1796605199999,
-    "hour_candle_time": 1796605199999
+    "candle_time": 1796609699999,
+    "hour_candle_time": 1796608799999
   }
 }
