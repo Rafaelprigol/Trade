@@ -1,58 +1,58 @@
 {
   "BTC_15m": {
-    "action": "NO_SETUP",
-    "bias_1h": "NEUTRAL",
-    "signal_15m": null,
-    "candle_time": 1796622299999,
-    "hour_candle_time": 1796619599999
+    "action": "WAIT_PULLBACK",
+    "bias_1h": "LONG",
+    "signal_15m": "LONG",
+    "candle_time": 1796628599999,
+    "hour_candle_time": 1796626799999
   },
   "ETH_15m": {
-    "action": "NO_SETUP",
+    "action": "WAIT_PULLBACK",
     "bias_1h": "LONG",
-    "signal_15m": null,
-    "candle_time": 1796622299999,
-    "hour_candle_time": 1796619599999
+    "signal_15m": "LONG",
+    "candle_time": 1796628599999,
+    "hour_candle_time": 1796626799999
   },
   "SOL_15m": {
-    "action": "NO_SETUP",
-    "bias_1h": "LONG",
-    "signal_15m": null,
-    "candle_time": 1796622299999,
-    "hour_candle_time": 1796619599999
-  },
-  "AAVE_15m": {
     "action": "BUY_CANDIDATE",
     "bias_1h": "LONG",
     "signal_15m": "LONG",
-    "candle_time": 1796622299999,
-    "hour_candle_time": 1796619599999
+    "candle_time": 1796628599999,
+    "hour_candle_time": 1796626799999
+  },
+  "AAVE_15m": {
+    "action": "PULLBACK_WAIT",
+    "bias_1h": "LONG",
+    "signal_15m": "SHORT",
+    "candle_time": 1796628599999,
+    "hour_candle_time": 1796626799999
   },
   "NEAR_15m": {
     "action": "NO_SETUP",
     "bias_1h": "NEUTRAL",
-    "signal_15m": "SHORT",
-    "candle_time": 1796622299999,
-    "hour_candle_time": 1796619599999
+    "signal_15m": null,
+    "candle_time": 1796628599999,
+    "hour_candle_time": 1796626799999
   },
   "XRP_15m": {
-    "action": "BUY_CANDIDATE",
+    "action": "NO_SETUP",
     "bias_1h": "LONG",
-    "signal_15m": "LONG",
-    "candle_time": 1796622299999,
-    "hour_candle_time": 1796619599999
+    "signal_15m": null,
+    "candle_time": 1796628599999,
+    "hour_candle_time": 1796626799999
   },
   "DOGE_15m": {
     "action": "BUY_CANDIDATE",
     "bias_1h": "LONG",
     "signal_15m": "LONG",
-    "candle_time": 1796622299999,
-    "hour_candle_time": 1796619599999
+    "candle_time": 1796628599999,
+    "hour_candle_time": 1796626799999
   },
   "LINK_15m": {
-    "action": "NEUTRAL_BLOCK",
+    "action": "NO_SETUP",
     "bias_1h": "NEUTRAL",
-    "signal_15m": "LONG",
-    "candle_time": 1796622299999,
-    "hour_candle_time": 1796619599999
+    "signal_15m": null,
+    "candle_time": 1796628599999,
+    "hour_candle_time": 1796626799999
   }
 }
