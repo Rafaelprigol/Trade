@@ -1,58 +1,58 @@
 {
   "BTC_15m": {
-    "action": "NO_SETUP",
+    "action": "BUY_CANDIDATE",
     "bias_1h": "LONG",
-    "signal_15m": null,
-    "candle_time": 1796853599999,
-    "hour_candle_time": 1796853599999
+    "signal_15m": "LONG",
+    "candle_time": 1796857199999,
+    "hour_candle_time": 1796857199999
   },
   "ETH_15m": {
     "action": "NO_SETUP",
     "bias_1h": "LONG",
     "signal_15m": null,
-    "candle_time": 1796853599999,
-    "hour_candle_time": 1796853599999
+    "candle_time": 1796857199999,
+    "hour_candle_time": 1796857199999
   },
   "SOL_15m": {
     "action": "NO_SETUP",
     "bias_1h": "LONG",
     "signal_15m": null,
-    "candle_time": 1796853599999,
-    "hour_candle_time": 1796853599999
+    "candle_time": 1796857199999,
+    "hour_candle_time": 1796857199999
   },
   "AAVE_15m": {
-    "action": "BUY_CANDIDATE",
+    "action": "WAIT_PULLBACK",
     "bias_1h": "LONG",
     "signal_15m": "LONG",
-    "candle_time": 1796853599999,
-    "hour_candle_time": 1796853599999
+    "candle_time": 1796857199999,
+    "hour_candle_time": 1796857199999
   },
   "NEAR_15m": {
     "action": "NO_SETUP",
     "bias_1h": "NEUTRAL",
-    "signal_15m": "SHORT",
-    "candle_time": 1796853599999,
-    "hour_candle_time": 1796853599999
+    "signal_15m": null,
+    "candle_time": 1796857199999,
+    "hour_candle_time": 1796857199999
   },
   "XRP_15m": {
     "action": "NO_SETUP",
     "bias_1h": "LONG",
     "signal_15m": null,
-    "candle_time": 1796853599999,
-    "hour_candle_time": 1796853599999
+    "candle_time": 1796857199999,
+    "hour_candle_time": 1796857199999
   },
   "DOGE_15m": {
     "action": "NO_SETUP",
     "bias_1h": "NEUTRAL",
     "signal_15m": null,
-    "candle_time": 1796853599999,
-    "hour_candle_time": 1796853599999
+    "candle_time": 1796857199999,
+    "hour_candle_time": 1796857199999
   },
   "LINK_15m": {
     "action": "NO_SETUP",
-    "bias_1h": "NEUTRAL",
+    "bias_1h": "LONG",
     "signal_15m": null,
-    "candle_time": 1796853599999,
-    "hour_candle_time": 1796853599999
+    "candle_time": 1796857199999,
+    "hour_candle_time": 1796857199999
   }
 }
