@@ -1,187 +1,671 @@
-"""Trade Rapido Spot v3: 1h define a tendencia; 15m procura entradas.
-Sem alavancagem, sem ordens automaticas e sem venda descoberta.
-Instale: pip install pandas numpy requests
-"""
-import json, os, time
-from pathlib import Path
+
+import os
+import json
+import time
+import requests
 import numpy as np
 import pandas as pd
-import requests
 
-BASE = 'https://data-api.binance.vision'
-ASSETS = [x.strip().upper() for x in os.getenv('ALERT_ASSETS','BTC,ETH,SOL,AAVE,NEAR,XRP,DOGE,LINK').split(',') if x.strip()]
-TOPIC = os.getenv('NTFY_TOPIC','').strip()
-ADX_MIN = float(os.getenv('ADX_MIN','20'))
-MIN_SCORE = int(os.getenv('MIN_SCORE','4'))
-RSI_LONG_MAX = float(os.getenv('RSI_LONG_MAX','70'))
-IMPULSE_ATR = float(os.getenv('IMPULSE_ATR','1.8'))
-EMA21_DISTANCE_ATR = float(os.getenv('EMA21_DISTANCE_ATR','1.2'))
-ATR_STOP, ATR_TARGET1, ATR_TARGET2 = 1.5, 1.5, 3.0
-STATE = Path(__file__).with_name('state_v3.json')
-POSITIONS = Path(__file__).with_name('positions.json')
+from pathlib import Path
+from datetime import datetime, timezone
 
+# =====================================================
+# TRADE RAPIDO SPOT V3.1
+# Sistema de análise multi-timeframe
+# Diário > 4H > 1H > 15M
+# Somente Spot - Sem alavancagem
+# =====================================================
 
-def load_json(path, default):
-    try: return json.loads(path.read_text(encoding='utf-8'))
-    except FileNotFoundError: return default
-    except json.JSONDecodeError:
-        print(f'Aviso: {path.name} invalido; usando estado vazio.')
-        return default
+BASE = "https://data-api.binance.vision"
 
+ASSETS = {
+    "BTC": "BTCUSDT",
+    "ETH": "ETHUSDT",
+    "SOL": "SOLUSDT",
+    "AAVE": "AAVEUSDT",
+    "NEAR": "NEARUSDT",
+}
 
-def save_json(path, data):
-    tmp = path.with_suffix('.tmp')
-    tmp.write_text(json.dumps(data, indent=2), encoding='utf-8')
-    tmp.replace(path)
+TIMEFRAMES = {
+    "1d": 250,
+    "4h": 250,
+    "1h": 250,
+    "15m": 250,
+}
 
+STATE_FILE = Path("alertas/state_v3.json")
 
-def klines(symbol, interval, limit=300):
-    r = requests.get(f'{BASE}/api/v3/klines', params={'symbol':symbol,'interval':interval,'limit':limit}, timeout=25)
-    r.raise_for_status()
-    cols = ['open_time','open','high','low','close','volume','close_time','quote_volume','trades','taker_buy_base','taker_buy_quote','ignore']
-    df = pd.DataFrame(r.json(), columns=cols)
-    if df.empty: raise ValueError('Historico vazio retornado pela Binance')
-    df['close_time'] = pd.to_numeric(df['close_time'])
-    df = df[df.close_time < int(time.time()*1000)].copy()
-    for c in ['open','high','low','close','volume']: df[c] = pd.to_numeric(df[c], errors='coerce')
-    df = df.dropna(subset=['open','high','low','close','volume']).sort_values('close_time').drop_duplicates('close_time').reset_index(drop=True)
-    if len(df) < 100: raise ValueError('Menos de 100 candles fechados')
-    return df
+NTFY_TOPIC = os.getenv("NTFY_TOPIC", "").strip()
+
+SESSION = requests.Session()
+SESSION.headers.update({"User-Agent": "Radar-Cripto-Spot/3.1"})
 
 
-def wilder(s, n=14):
-    # Suavizacao exponencial de Wilder; inicializacao aproximada.
-    return s.ewm(alpha=1/n, adjust=False, min_periods=n).mean()
+# =====================================================
+# ESTADO E NOTIFICAÇÕES
+# =====================================================
 
+def load_state():
+    try:
+        if STATE_FILE.exists():
+            return json.loads(STATE_FILE.read_text())
+    except Exception:
+        pass
+
+    return {}
+
+
+def save_state(state):
+    STATE_FILE.parent.mkdir(parents=True, exist_ok=True)
+    STATE_FILE.write_text(
+        json.dumps(state, indent=2, ensure_ascii=False)
+    )
+
+
+def notify(title, message, priority=3):
+    if not NTFY_TOPIC:
+        print("NTFY_TOPIC não configurado.")
+        return
+
+    try:
+        response = SESSION.post(
+            f"https://ntfy.sh/{NTFY_TOPIC}",
+            data=message.encode("utf-8"),
+            headers={
+                "Title": title,
+                "Priority": str(priority),
+                "Tags": "chart_with_upwards_trend"
+            },
+            timeout=15
+        )
+
+        response.raise_for_status()
+        print("Notificação enviada:", title)
+
+    except Exception as exc:
+        print("Erro ntfy:", exc)
+
+
+# =====================================================
+# DADOS BINANCE SPOT
+# =====================================================
+
+def get_klines(symbol, interval, limit=250):
+
+    url = f"{BASE}/api/v3/klines"
+
+    response = SESSION.get(
+        url,
+        params={
+            "symbol": symbol,
+            "interval": interval,
+            "limit": limit
+        },
+        timeout=20
+    )
+
+    response.raise_for_status()
+
+    data = response.json()
+
+    df = pd.DataFrame(data, columns=[
+        "time", "open", "high", "low", "close",
+        "volume", "close_time", "quote_volume",
+        "trades", "taker_buy", "taker_quote", "ignore"
+    ])
+
+    for col in [
+        "open", "high", "low", "close", "volume"
+    ]:
+        df[col] = pd.to_numeric(df[col])
+
+    df["time"] = pd.to_numeric(df["time"])
+    df["close_time"] = pd.to_numeric(df["close_time"])
+
+    # Excluir candle ainda aberto
+    now_ms = int(time.time() * 1000)
+    df = df[df["close_time"] < now_ms].copy()
+
+    if len(df) < 205:
+        raise ValueError(
+            f"Histórico insuficiente: {symbol} {interval}"
+        )
+
+    return df.reset_index(drop=True)
+
+
+# =====================================================
+# INDICADORES TÉCNICOS
+# =====================================================
 
 def indicators(df):
-    c,h,l,v = df.close,df.high,df.low,df.volume
-    d=c.diff(); gain=wilder(d.clip(lower=0)); loss=wilder((-d).clip(lower=0))
-    rs=gain/loss.replace(0,np.nan); rsi=100-100/(1+rs)
-    rsi=rsi.mask((loss==0)&(gain>0),100).mask((loss==0)&(gain==0),50)
-    macd=c.ewm(span=12,adjust=False).mean()-c.ewm(span=26,adjust=False).mean()
-    hist=macd-macd.ewm(span=9,adjust=False).mean()
-    tr=pd.concat([h-l,(h-c.shift()).abs(),(l-c.shift()).abs()],axis=1).max(axis=1)
-    atr=wilder(tr)
-    up=h.diff(); down=-l.diff()
-    pdm=up.where((up>down)&(up>0),0.0); mdm=down.where((down>up)&(down>0),0.0)
-    pdi=100*wilder(pdm)/atr.replace(0,np.nan); mdi=100*wilder(mdm)/atr.replace(0,np.nan)
-    dx=100*(pdi-mdi).abs()/(pdi+mdi).replace(0,np.nan); adx=wilder(dx)
-    return pd.DataFrame({'close':c,'high':h,'low':l,'volume':v,'rsi':rsi,'hist':hist,'atr':atr,'adx':adx,
-        'ema9':c.ewm(span=9,adjust=False).mean(),'ema21':c.ewm(span=21,adjust=False).mean(),
-        'ema50':c.ewm(span=50,adjust=False).mean(),'bbmid':c.rolling(20).mean(),
-        'volavg':v.rolling(20).mean().shift(1)},index=df.index)
+
+    d = df.copy()
+
+    close = d["close"]
+    high = d["high"]
+    low = d["low"]
+
+    # Médias exponenciais
+    d["ema20"] = close.ewm(
+        span=20, adjust=False
+    ).mean()
+
+    d["ema50"] = close.ewm(
+        span=50, adjust=False
+    ).mean()
+
+    d["ema200"] = close.ewm(
+        span=200, adjust=False
+    ).mean()
+
+    # RSI 14
+    delta = close.diff()
+
+    gain = delta.clip(lower=0)
+    loss = -delta.clip(upper=0)
+
+    avg_gain = gain.ewm(
+        alpha=1/14, adjust=False
+    ).mean()
+
+    avg_loss = loss.ewm(
+        alpha=1/14, adjust=False
+    ).mean()
+
+    rs = avg_gain / avg_loss.replace(0, np.nan)
+
+    d["rsi"] = 100 - (100 / (1 + rs))
+
+    d.loc[avg_loss == 0, "rsi"] = 100
+
+    # MACD
+    ema12 = close.ewm(
+        span=12, adjust=False
+    ).mean()
+
+    ema26 = close.ewm(
+        span=26, adjust=False
+    ).mean()
+
+    d["macd"] = ema12 - ema26
+
+    d["macd_signal"] = d["macd"].ewm(
+        span=9, adjust=False
+    ).mean()
+
+    d["macd_hist"] = (
+        d["macd"] - d["macd_signal"]
+    )
+
+    # ATR 14
+    prev_close = close.shift(1)
+
+    tr = pd.concat([
+        high - low,
+        (high - prev_close).abs(),
+        (low - prev_close).abs()
+    ], axis=1).max(axis=1)
+
+    d["atr"] = tr.ewm(
+        alpha=1/14, adjust=False
+    ).mean()
+
+    # ADX 14
+    up = high.diff()
+    down = -low.diff()
+
+    plus_dm = pd.Series(
+        np.where((up > down) & (up > 0), up, 0),
+        index=d.index
+    )
+
+    minus_dm = pd.Series(
+        np.where((down > up) & (down > 0), down, 0),
+        index=d.index
+    )
+
+    atr_safe = d["atr"].replace(0, np.nan)
+
+    plus_di = 100 * plus_dm.ewm(
+        alpha=1/14, adjust=False
+    ).mean() / atr_safe
+
+    minus_di = 100 * minus_dm.ewm(
+        alpha=1/14, adjust=False
+    ).mean() / atr_safe
+
+    denominator = (plus_di + minus_di).replace(
+        0, np.nan
+    )
+
+    dx = 100 * (
+        (plus_di - minus_di).abs() / denominator
+    )
+
+    d["adx"] = dx.ewm(
+        alpha=1/14, adjust=False
+    ).mean()
+
+    return d
 
 
-def market_bias(ind):
-    x=ind.iloc[-1]
-    fields=['close','ema9','ema21','ema50','adx']
-    if not np.isfinite(x[fields].astype(float)).all() or x.adx < ADX_MIN: return 'NEUTRAL'
-    if x.ema9>x.ema21>x.ema50 and x.close>x.ema21: return 'LONG'
-    if x.ema9<x.ema21<x.ema50 and x.close<x.ema21: return 'SHORT'
-    return 'NEUTRAL'
+# =====================================================
+# CLASSIFICAÇÃO DE TENDÊNCIA
+# =====================================================
+
+def trend(row):
+
+    price = row["close"]
+
+    if (
+        price > row["ema50"]
+        and row["ema20"] > row["ema50"]
+        and row["ema50"] > row["ema200"]
+    ):
+        return "ALTA_FORTE"
+
+    if (
+        price > row["ema50"]
+        and row["ema20"] > row["ema50"]
+    ):
+        return "ALTA"
+
+    if (
+        price < row["ema50"]
+        and row["ema20"] < row["ema50"]
+        and row["ema50"] < row["ema200"]
+    ):
+        return "BAIXA_FORTE"
+
+    if (
+        price < row["ema50"]
+        and row["ema20"] < row["ema50"]
+    ):
+        return "BAIXA"
+
+    return "NEUTRA"
 
 
-def signal_15m(df, ind):
-    x, p = ind.iloc[-1], ind.iloc[-2]
-    fields=['close','high','low','rsi','adx','atr','ema9','ema21','ema50','hist','bbmid','volume','volavg']
-    if not np.isfinite(x[fields].astype(float)).all() or not np.isfinite(p[['rsi','hist']].astype(float)).all():
-        raise ValueError('Indicadores 15m ainda sem valores validos')
-    long_checks=[x.ema9>x.ema21>x.ema50, x.close>x.ema21,
-        45<=x.rsi<=70 and x.rsi>p.rsi, x['hist']>0 and x['hist']>p['hist'],
-        x.close>x.bbmid, x.volume>1.2*x.volavg]
-    short_checks=[x.ema9<x.ema21<x.ema50, x.close<x.ema21,
-        30<=x.rsi<=55 and x.rsi<p.rsi, x['hist']<0 and x['hist']<p['hist'],
-        x.close<x.bbmid, x.volume>1.2*x.volavg]
-    ls,ss=sum(long_checks),sum(short_checks); direction=None
-    if x.adx>=ADX_MIN:
-        if ls>=MIN_SCORE and ls>ss: direction='LONG'
-        elif ss>=MIN_SCORE and ss>ls: direction='SHORT'
-    atr=float(x.atr); rng=float(x.high-x.low); dist=float(x.close-x.ema21)
-    blockers=[]
-    if direction=='LONG':
-        if x.rsi>=RSI_LONG_MAX: blockers.append(f'RSI esticado ({x.rsi:.1f})')
-        if rng>IMPULSE_ATR*atr: blockers.append(f'candle explosivo ({rng/atr:.2f} ATR)')
-        if dist>EMA21_DISTANCE_ATR*atr: blockers.append(f'preco distante da EMA21 ({dist/atr:.2f} ATR)')
-    return {'direction':direction,'long_score':int(ls),'short_score':int(ss),'close':float(x.close),'atr':atr,
-        'rsi':float(x.rsi),'adx':float(x.adx),'blockers':blockers,'range_atr':rng/atr,
-        'ema_distance_atr':dist/atr,'candle_time':int(df.iloc[-1].close_time)}
+# =====================================================
+# SCORE DE ENTRADA
+# =====================================================
+
+def entry_score(row):
+
+    score = 0
+
+    if row["close"] > row["ema20"]:
+        score += 1
+
+    if row["ema20"] > row["ema50"]:
+        score += 1
+
+    if 50 <= row["rsi"] <= 70:
+        score += 1
+
+    if row["macd_hist"] > 0:
+        score += 1
+
+    if row["adx"] >= 18:
+        score += 1
+
+    if row["close"] > row["ema50"]:
+        score += 1
+
+    return score
 
 
-def notify(title, msg):
-    print(f'\n{title}\n{msg}\n')
-    if TOPIC:
-        r=requests.post(f'https://ntfy.sh/{TOPIC}',data=msg.encode(),headers={'Title':title,'Priority':'high','Tags':'chart_with_upwards_trend'},timeout=20)
-        r.raise_for_status()
+# =====================================================
+# SCORE DE RISCO
+# =====================================================
+
+def risk_score(row):
+
+    price = row["close"]
+
+    atr_pct = (
+        row["atr"] / price * 100
+        if price else 0
+    )
+
+    risk = 20
+
+    # Volatilidade
+    risk += min(atr_pct * 4, 30)
+
+    # RSI extremo
+    if row["rsi"] >= 75:
+        risk += 15
+
+    if row["rsi"] <= 25:
+        risk += 10
+
+    # Distância da EMA20
+    distance = abs(
+        price - row["ema20"]
+    ) / row["atr"] if row["atr"] else 0
+
+    if distance > 2:
+        risk += 20
+
+    elif distance > 1.5:
+        risk += 10
+
+    # ADX
+    if row["adx"] >= 35:
+        risk += 10
+
+    return int(min(100, max(0, risk)))
 
 
-def position_pnl(asset, pos, price):
-    entry=float(pos['entry']); qty=float(pos['qty'])
-    return (f'Posicao Spot: {qty:g} {asset}\nEntrada media: {entry:.8g}\nPreco ref.: {price:.8g}\n'
-            f'Resultado estimado: {(price/entry-1)*100:+.2f}% ({(price-entry)*qty:+.4g} USDT antes de taxas)')
+# =====================================================
+# ANÁLISE MULTI-TIMEFRAME
+# =====================================================
 
+def analyze_asset(asset, symbol):
 
-def process_asset(asset, state, positions):
-    symbol=asset+'USDT'
-    df1=klines(symbol,'1h'); ind1=indicators(df1); bias=market_bias(ind1)
-    t1=int(df1.iloc[-1].close_time)
-    df15=klines(symbol,'15m'); ind15=indicators(df15); sig=signal_15m(df15,ind15)
-    pos=positions.get(asset); key=f'{asset}_15m'; old=state.get(key,{})
-    ct=sig['candle_time']
-    if old.get('candle_time')==ct: return
-    d=sig['direction']; action='NONE'; title=msg=None
+    data = {}
 
-    if pos:
-        # Tendencia horaria SHORT = alerta principal de salida; SHORT 15m = aviso temprano.
-        if bias=='SHORT':
-            action='EXIT_1H'; title=f'AVALIAR SAIDA SPOT {asset}'
-            msg='A tendencia principal de 1h virou SHORT.\n'+position_pnl(asset,pos,sig['close'])
-        elif d=='SHORT':
-            action='EARLY_WARNING_15M'; title=f'ALERTA DE ENFRAQUECIMENTO {asset}'
-            msg=f'15m apontou SHORT; contexto 1h continua {bias}. Alerta antecipado, nao ordem de venda.\n'+position_pnl(asset,pos,sig['close'])
-        elif bias=='LONG' and d=='LONG': action='HOLD_ALIGNED'
-        else: action='HOLD_OR_NEUTRAL'
+    for tf in TIMEFRAMES:
+
+        raw = get_klines(
+            symbol,
+            tf,
+            TIMEFRAMES[tf]
+        )
+
+        data[tf] = indicators(raw)
+
+    d1 = data["1d"].iloc[-1]
+    h4 = data["4h"].iloc[-1]
+    h1 = data["1h"].iloc[-1]
+    m15 = data["15m"].iloc[-1]
+
+    t1 = trend(d1)
+    t4 = trend(h4)
+    t2 = trend(h1)
+    t15 = trend(m15)
+
+    # Tendência principal
+    bullish_daily = t1 in [
+        "ALTA", "ALTA_FORTE"
+    ]
+
+    bullish_4h = t4 in [
+        "ALTA", "ALTA_FORTE"
+    ]
+
+    bullish_1h = t2 in [
+        "ALTA", "ALTA_FORTE"
+    ]
+
+    bearish_1h = t2 in [
+        "BAIXA", "BAIXA_FORTE"
+    ]
+
+    bearish_4h = t4 in [
+        "BAIXA", "BAIXA_FORTE"
+    ]
+
+    # Pontuação do gatilho de 15 minutos
+    points = entry_score(m15)
+
+    risk = risk_score(m15)
+
+    price = float(m15["close"])
+
+    atr = float(m15["atr"])
+
+    # Proteção contra entrada muito distante da EMA20
+    distance_atr = (
+        abs(price - m15["ema20"]) / atr
+        if atr else 999
+    )
+
+    # Condição de compra
+    long_setup = (
+        bullish_daily
+        and bullish_4h
+        and bullish_1h
+        and t15 in ["ALTA", "ALTA_FORTE"]
+        and points >= 5
+        and risk <= 60
+        and distance_atr <= 1.5
+        and 50 <= m15["rsi"] <= 70
+    )
+
+    # Condição de proteção
+    protect = (
+        bearish_1h
+        and (
+            bearish_4h
+            or (
+                m15["close"] < m15["ema50"]
+                and m15["macd_hist"] < 0
+            )
+        )
+    )
+
+    if long_setup:
+
+        signal = "LONG"
+
+        reason = (
+            "Tendências diária, 4h e 1h alinhadas. "
+            "Gatilho confirmado no 15m."
+        )
+
+    elif protect:
+
+        signal = "PROTEGER"
+
+        reason = (
+            "Perda de força na tendência. "
+            "Avaliar proteção da posição Spot."
+        )
+
+    elif not bullish_daily:
+
+        signal = "AGUARDAR"
+
+        reason = (
+            "Tendência diária sem confirmação de alta."
+        )
+
+    elif not bullish_4h:
+
+        signal = "AGUARDAR"
+
+        reason = (
+            "4h não confirmou a tendência principal."
+        )
+
+    elif not bullish_1h:
+
+        signal = "AGUARDAR"
+
+        reason = (
+            "1h sem alinhamento para entrada."
+        )
+
     else:
-        # Unica condicao para compra: tendencia 1h LONG + sinal 15m LONG.
-        if bias=='LONG' and d=='LONG':
-            entry=sig['close']; atr=sig['atr']
-            if sig['blockers']:
-                action='WAIT_PULLBACK'; title=f'LONG - AGUARDAR PULLBACK {asset}'
-                msg='Tendencia 1h e sinal 15m alinhados, mas entrada esticada.\nMotivos:\n- '+'\n- '.join(sig['blockers'])
-            else:
-                action='BUY_CANDIDATE'; title=f'LONG ALINHADO {asset} 15m'
-                msg=('Tendencia 1h LONG + gatilho 15m LONG. Entrada candidata para avaliacao manual Spot.\n'
-                     f'Preco ref.: {entry:.8g}\nStop ref.: {entry-ATR_STOP*atr:.8g}\n'
-                     f'Alvo 1: {entry+ATR_TARGET1*atr:.8g}\nAlvo 2: {entry+ATR_TARGET2*atr:.8g}')
-        elif bias=='SHORT' and d=='LONG':
-            action='COUNTERTREND_BLOCK'; title=f'LONG BLOQUEADO - 1H SHORT {asset}'
-            msg='O 15m apontou LONG contra a tendencia principal SHORT de 1h. Tratar como possivel repique; compra bloqueada pela estrategia.'
-        elif bias=='LONG' and d=='SHORT':
-            action='PULLBACK_WAIT'; title=f'15M SHORT - AGUARDAR {asset}'
-            msg='A tendencia principal 1h continua LONG, mas o 15m aponta baixa. Aguardar; nao abrir Short no Spot.'
-        elif bias=='NEUTRAL' and d=='LONG':
-            action='NEUTRAL_BLOCK'; title=f'LONG BLOQUEADO - 1H NEUTRO {asset}'
-            msg='O 15m apontou LONG, mas o 1h nao tem tendencia definida. Aguardar alinhamento.'
-        else: action='NO_SETUP'
 
-    if title and msg and action != old.get('action'):
-        msg += (f'\n\nContexto 1h: {bias}\nSinal 15m: {d or "SEM SINAL"}'
-                f'\nPontuacao 15m: {sig["long_score"]}/6 LONG, {sig["short_score"]}/6 SHORT'
-                f'\nRSI 15m: {sig["rsi"]:.1f} | ADX 15m: {sig["adx"]:.1f}'
-                f'\nDistancia EMA21: {sig["ema_distance_atr"]:.2f} ATR | Candle: {sig["range_atr"]:.2f} ATR'
-                f'\nFechamento 1h UTC(ms): {t1} | Fechamento 15m UTC(ms): {ct}'
-                '\nInformativo; decisao e execucao manuais.')
-        notify(title,msg)
-    state[key]={'action':action,'bias_1h':bias,'signal_15m':d,'candle_time':ct,'hour_candle_time':t1}
+        signal = "AGUARDAR"
 
+        reason = (
+            "Aguardando confirmação do gatilho de 15m."
+        )
+
+    return {
+        "asset": asset,
+        "symbol": symbol,
+        "price": price,
+        "signal": signal,
+        "reason": reason,
+        "risk": risk,
+        "points": points,
+        "daily": t1,
+        "h4": t4,
+        "h1": t2,
+        "m15": t15,
+        "rsi": float(m15["rsi"]),
+        "adx": float(m15["adx"]),
+        "atr_pct": float(atr / price * 100),
+        "distance_atr": float(distance_atr),
+        "candle_15m": int(
+            m15["time"]
+        )
+    }
+
+
+# =====================================================
+# GERENCIAMENTO DOS ALERTAS
+# =====================================================
+
+def process_signal(result, state):
+
+    asset = result["asset"]
+
+    signal = result["signal"]
+
+    candle = result["candle_15m"]
+
+    key = f"{asset}_{signal}"
+
+    last = state.get(key, {})
+
+    # Evitar notificações duplicadas
+    if (
+        last.get("candle") == candle
+    ):
+        return
+
+    # Não notificar AGUARDAR repetidamente
+    if signal == "AGUARDAR":
+        return
+
+    price = result["price"]
+
+    message = f"""
+RADAR CRIPTO - TRADE RAPIDO SPOT V3.1
+
+Ativo: {asset}
+Preço: {price:.6f}
+
+SINAL: {signal}
+
+Risco: {result['risk']}/100
+Pontuação 15m: {result['points']}/6
+
+TENDÊNCIA MULTI-TIMEFRAME
+
+Diário: {result['daily']}
+4 horas: {result['h4']}
+1 hora: {result['h1']}
+15 minutos: {result['m15']}
+
+INDICADORES 15M
+
+RSI: {result['rsi']:.2f}
+ADX: {result['adx']:.2f}
+ATR: {result['atr_pct']:.2f}%
+Distância EMA20: {result['distance_atr']:.2f} ATR
+
+CONTEXTO
+
+{result['reason']}
+
+Sistema informativo.
+Execução manual.
+Mercado Spot.
+Sem alavancagem.
+"""
+
+    if signal == "LONG":
+
+        notify(
+            f"LONG CONFIRMADO - {asset}",
+            message,
+            priority=4
+        )
+
+    elif signal == "PROTEGER":
+
+        notify(
+            f"PROTEÇÃO SPOT - {asset}",
+            message,
+            priority=4
+        )
+
+    state[key] = {
+        "candle": candle,
+        "signal": signal,
+        "updated": datetime.now(
+            timezone.utc
+        ).isoformat()
+    }
+
+
+# =====================================================
+# EXECUÇÃO PRINCIPAL
+# =====================================================
 
 def main():
-    state=load_json(STATE,{})
-    positions=load_json(POSITIONS,{})
-    for asset in ASSETS:
-        try: process_asset(asset,state,positions)
-        except requests.RequestException as e: print(f'Erro API {asset}: {type(e).__name__}: {e}')
-        except Exception as e: print(f'Erro {asset}: {type(e).__name__}: {e}')
-    save_json(STATE,state)
 
-if __name__=='__main__': main()
+    print("=" * 50)
+
+    print("TRADE RAPIDO SPOT V3.1")
+
+    print("Iniciando análise multi-timeframe...")
+
+    print("=" * 50)
+
+    state = load_state()
+
+    results = []
+
+    for asset, symbol in ASSETS.items():
+
+        try:
+
+            result = analyze_asset(
+                asset,
+                symbol
+            )
+
+            results.append(result)
+
+            print(
+                f"{asset}: {result['signal']} | "
+                f"Risco: {result['risk']} | "
+                f"Score: {result['points']}/6"
+            )
+
+            process_signal(
+                result,
+                state
+            )
+
+        except Exception as exc:
+
+            print(
+                f"ERRO {asset}: {exc}"
+            )
+
+    save_state(state)
+
+    print("=" * 50)
+
+    print("ANÁLISE FINALIZADA")
+
+    print(
+        f"Ativos analisados: {len(results)}/{len(ASSETS)}"
+    )
+
+    print("=" * 50)
+
+
+if __name__ == "__main__":
+
+    main()
