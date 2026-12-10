@@ -1,69 +1,49 @@
+
 name: Alertas de trade
 
 on:
-
   schedule:
-
     - cron: "*/5 * * * *"
-
   workflow_dispatch:
 
 permissions:
-
   contents: write
 
 concurrency:
-
   group: alertas-trade
-
   cancel-in-progress: false
 
 jobs:
-
   alertas:
-
     runs-on: ubuntu-latest
-
     timeout-minutes: 5
 
     steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
 
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-python@v5
-
+      - name: Configurar Python
+        uses: actions/setup-python@v5
         with:
-
           python-version: "3.11"
 
-      - name: Instalar dependencias
-
+      - name: Instalar dependências
         run: pip install pandas numpy requests
 
-      - name: Executar Trade Rapido Spot v3
-
-        run: python alertas/trade_rapido_spot_v3.py
-
+      - name: Executar Trade Rapido Spot V4
+        run: python alertas/trade_rapido_spot_v4.py
         env:
-
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
 
-      - name: Salvar estado dos alertas
-
+      - name: Salvar estado dos alertas V4
         run: |
-
           git config user.name "github-actions[bot]"
-
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add alertas/state_v3.json
+          git add alertas/state_v4.json
 
           if ! git diff --cached --quiet; then
-
-            git commit -m "Atualizar estado dos alertas v3"
-
+            git commit -m "Atualizar estado dos alertas V4"
             git pull --rebase origin "${GITHUB_REF_NAME}"
-
             git push
-
           fi
