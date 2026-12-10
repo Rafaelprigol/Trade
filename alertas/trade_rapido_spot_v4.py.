@@ -1,0 +1,1210 @@
+
+import os
+import json
+import time
+import requests
+import numpy as np
+import pandas as pd
+
+from pathlib import Path
+from datetime import datetime, timezone
+
+# ============================================================
+# TRADE RAPIDO SPOT V4
+# Multi-timeframe + risco de queda + oportunidade + reversao
+# SOMENTE SPOT - SEM ALAVANCAGEM - SEM ORDENS AUTOMATICAS
+# ============================================================
+
+BASE = "https://data-api.binance.vision"
+
+ASSETS = {
+    "BTC": "BTCUSDT",
+    "ETH": "ETHUSDT",
+    "SOL": "SOLUSDT",
+    "AAVE": "AAVEUSDT",
+    "NEAR": "NEARUSDT",
+}
+
+TIMEFRAMES = {
+    "1d": 300,
+    "4h": 300,
+    "1h": 300,
+    "15m": 300,
+}
+
+STATE_FILE = Path("alertas/state_v4.json")
+
+NTFY_TOPIC = os.getenv("NTFY_TOPIC", "").strip()
+
+SESSION = requests.Session()
+SESSION.headers.update({
+    "User-Agent": "Trade-Rapido-Spot-V4"
+})
+
+# Limites operacionais
+MIN_RISK_ALERT = 65
+MIN_REVERSAL_ALERT = 65
+MIN_OPPORTUNITY = 75
+ALERT_COOLDOWN_CANDLES = 4
+
+# ============================================================
+# ESTADO
+# ============================================================
+
+def load_state():
+    try:
+        if STATE_FILE.exists():
+            return json.loads(STATE_FILE.read_text())
+    except Exception as exc:
+        print("Erro ao ler estado:", exc)
+
+    return {}
+
+
+def save_state(state):
+    STATE_FILE.parent.mkdir(
+        parents=True,
+        exist_ok=True
+    )
+
+    temp = STATE_FILE.with_suffix(".tmp")
+
+    temp.write_text(
+        json.dumps(
+            state,
+            indent=2,
+            ensure_ascii=False
+        )
+    )
+
+    temp.replace(STATE_FILE)
+
+
+# ============================================================
+# NOTIFICACOES NTFY
+# ============================================================
+
+def notify(title, message, priority=3):
+
+    if not NTFY_TOPIC:
+        print("NTFY_TOPIC nao configurado.")
+        return False
+
+    try:
+        response = SESSION.post(
+            f"https://ntfy.sh/{NTFY_TOPIC}",
+            data=message.encode("utf-8"),
+            headers={
+                "Title": title,
+                "Priority": str(priority),
+                "Tags": "chart_with_upwards_trend"
+            },
+            timeout=20
+        )
+
+        response.raise_for_status()
+
+        print("Notificacao enviada:", title)
+
+        return True
+
+    except Exception as exc:
+        print("Falha na notificacao:", exc)
+        return False
+
+
+# ============================================================
+# DADOS BINANCE SPOT
+# ============================================================
+
+def get_klines(symbol, interval, limit=300):
+
+    url = f"{BASE}/api/v3/klines"
+
+    response = SESSION.get(
+        url,
+        params={
+            "symbol": symbol,
+            "interval": interval,
+            "limit": limit
+        },
+        timeout=25
+    )
+
+    response.raise_for_status()
+
+    data = response.json()
+
+    if not data:
+        raise ValueError("Binance retornou dados vazios.")
+
+    columns = [
+        "time", "open", "high", "low", "close",
+        "volume", "close_time", "quote_volume",
+        "trades", "taker_buy", "taker_quote", "ignore"
+    ]
+
+    df = pd.DataFrame(data, columns=columns)
+
+    numeric = [
+        "open", "high", "low", "close",
+        "volume", "quote_volume", "taker_buy",
+        "close_time", "time"
+    ]
+
+    for col in numeric:
+        df[col] = pd.to_numeric(
+            df[col],
+            errors="coerce"
+        )
+
+    # Remove candle ainda aberto
+    now = int(time.time() * 1000)
+
+    df = df[
+        df["close_time"] < now
+    ].copy()
+
+    df.dropna(
+        subset=["open", "high", "low", "close", "volume"],
+        inplace=True
+    )
+
+    if len(df) < 220:
+        raise ValueError(
+            f"Historico insuficiente: {symbol} {interval}"
+        )
+
+    return df.reset_index(drop=True)
+
+
+def get_live_price(symbol):
+
+    try:
+        r = SESSION.get(
+            f"{BASE}/api/v3/ticker/price",
+            params={"symbol": symbol},
+            timeout=15
+        )
+
+        r.raise_for_status()
+
+        return float(r.json()["price"])
+
+    except Exception:
+        return None
+
+
+# ============================================================
+# INDICADORES
+# ============================================================
+
+def calculate_indicators(df):
+
+    d = df.copy()
+
+    c = d["close"]
+    h = d["high"]
+    l = d["low"]
+    v = d["volume"]
+
+    # EMAs
+    d["ema20"] = c.ewm(
+        span=20,
+        adjust=False
+    ).mean()
+
+    d["ema50"] = c.ewm(
+        span=50,
+        adjust=False
+    ).mean()
+
+    d["ema200"] = c.ewm(
+        span=200,
+        adjust=False
+    ).mean()
+
+    # RSI Wilder
+    delta = c.diff()
+
+    gain = delta.clip(lower=0)
+    loss = -delta.clip(upper=0)
+
+    avg_gain = gain.ewm(
+        alpha=1/14,
+        adjust=False,
+        min_periods=14
+    ).mean()
+
+    avg_loss = loss.ewm(
+        alpha=1/14,
+        adjust=False,
+        min_periods=14
+    ).mean()
+
+    rs = avg_gain / avg_loss.replace(0, np.nan)
+
+    d["rsi"] = 100 - 100 / (1 + rs)
+
+    d.loc[
+        (avg_loss == 0) & (avg_gain > 0),
+        "rsi"
+    ] = 100
+
+    d.loc[
+        (avg_gain == 0) & (avg_loss > 0),
+        "rsi"
+    ] = 0
+
+    d.loc[
+        (avg_gain == 0) & (avg_loss == 0),
+        "rsi"
+    ] = 50
+
+    # MACD
+    e12 = c.ewm(
+        span=12,
+        adjust=False
+    ).mean()
+
+    e26 = c.ewm(
+        span=26,
+        adjust=False
+    ).mean()
+
+    d["macd"] = e12 - e26
+
+    d["macd_signal"] = d["macd"].ewm(
+        span=9,
+        adjust=False
+    ).mean()
+
+    d["macd_hist"] = (
+        d["macd"] - d["macd_signal"]
+    )
+
+    # ATR
+    prev = c.shift(1)
+
+    tr = pd.concat([
+        h - l,
+        (h - prev).abs(),
+        (l - prev).abs()
+    ], axis=1).max(axis=1)
+
+    d["atr"] = tr.ewm(
+        alpha=1/14,
+        adjust=False,
+        min_periods=14
+    ).mean()
+
+    # DMI e ADX
+    up = h.diff()
+    down = -l.diff()
+
+    plus_dm = pd.Series(
+        np.where(
+            (up > down) & (up > 0),
+            up,
+            0.0
+        ),
+        index=d.index
+    )
+
+    minus_dm = pd.Series(
+        np.where(
+            (down > up) & (down > 0),
+            down,
+            0.0
+        ),
+        index=d.index
+    )
+
+    plus_smoothed = plus_dm.ewm(
+        alpha=1/14,
+        adjust=False
+    ).mean()
+
+    minus_smoothed = minus_dm.ewm(
+        alpha=1/14,
+        adjust=False
+    ).mean()
+
+    atr_safe = d["atr"].replace(0, np.nan)
+
+    d["plus_di"] = 100 * plus_smoothed / atr_safe
+    d["minus_di"] = 100 * minus_smoothed / atr_safe
+
+    di_sum = (
+        d["plus_di"] + d["minus_di"]
+    ).replace(0, np.nan)
+
+    dx = (
+        100 *
+        (d["plus_di"] - d["minus_di"]).abs()
+        / di_sum
+    )
+
+    d["adx"] = dx.ewm(
+        alpha=1/14,
+        adjust=False,
+        min_periods=14
+    ).mean()
+
+    # Volume
+    d["volume_ma20"] = v.rolling(20).mean()
+
+    d["volume_ratio"] = (
+        v / d["volume_ma20"].replace(0, np.nan)
+    )
+
+    # Proporcao de volume comprador agressor
+    d["buy_ratio"] = (
+        d["taker_buy"] / v.replace(0, np.nan)
+    )
+
+    # Variacao do ATR
+    d["atr_ma20"] = d["atr"].rolling(20).mean()
+
+    d["atr_expansion"] = (
+        d["atr"] / d["atr_ma20"].replace(0, np.nan)
+    )
+
+    return d
+
+
+# ============================================================
+# UTILIDADES
+# ============================================================
+
+def safe(row, field, default=0.0):
+
+    value = row.get(field, default)
+
+    if pd.isna(value):
+        return default
+
+    return float(value)
+
+
+def clamp(value):
+    return int(max(0, min(100, round(value))))
+
+
+# ============================================================
+# TENDENCIA
+# ============================================================
+
+def classify_trend(row):
+
+    c = safe(row, "close")
+    e20 = safe(row, "ema20")
+    e50 = safe(row, "ema50")
+    e200 = safe(row, "ema200")
+
+    if c > e20 > e50 > e200:
+        return "ALTA_FORTE"
+
+    if c > e50 and e20 > e50:
+        return "ALTA"
+
+    if c < e20 < e50 < e200:
+        return "BAIXA_FORTE"
+
+    if c < e50 and e20 < e50:
+        return "BAIXA"
+
+    return "NEUTRA"
+
+
+def is_bullish(t):
+    return t in ("ALTA", "ALTA_FORTE")
+
+
+def is_bearish(t):
+    return t in ("BAIXA", "BAIXA_FORTE")
+
+
+# ============================================================
+# DIVERGENCIAS SIMPLES DE RSI
+# ============================================================
+
+def detect_divergence(df, lookback=20):
+
+    if len(df) < lookback + 2:
+        return "NENHUMA"
+
+    recent = df.iloc[-lookback:]
+
+    half = lookback // 2
+
+    first = recent.iloc[:half]
+    second = recent.iloc[half:]
+
+    old_low = first["low"].min()
+    new_low = second["low"].min()
+
+    old_high = first["high"].max()
+    new_high = second["high"].max()
+
+    old_rsi_low = first.loc[
+        first["low"].idxmin(), "rsi"
+    ]
+
+    new_rsi_low = second.loc[
+        second["low"].idxmin(), "rsi"
+    ]
+
+    old_rsi_high = first.loc[
+        first["high"].idxmax(), "rsi"
+    ]
+
+    new_rsi_high = second.loc[
+        second["high"].idxmax(), "rsi"
+    ]
+
+    # Divergencia positiva
+    if (
+        new_low < old_low
+        and new_rsi_low > old_rsi_low + 2
+    ):
+        return "ALTISTA"
+
+    # Divergencia negativa
+    if (
+        new_high > old_high
+        and new_rsi_high < old_rsi_high - 2
+    ):
+        return "BAIXISTA"
+
+    return "NENHUMA"
+
+
+# ============================================================
+# SUPORTE E RESISTENCIA
+# ============================================================
+
+def support_resistance(df, lookback=50):
+
+    recent = df.iloc[-lookback:]
+
+    support = float(recent["low"].min())
+    resistance = float(recent["high"].max())
+
+    return support, resistance
+
+
+# ============================================================
+# SCORE DE RISCO DE QUEDA
+# ============================================================
+
+def falling_risk(row, divergence):
+
+    risk = 0
+
+    c = safe(row, "close")
+    e20 = safe(row, "ema20")
+    e50 = safe(row, "ema50")
+    e200 = safe(row, "ema200")
+
+    rsi = safe(row, "rsi", 50)
+    adx = safe(row, "adx")
+    plus = safe(row, "plus_di")
+    minus = safe(row, "minus_di")
+
+    hist = safe(row, "macd_hist")
+    hist_prev = safe(
+        row,
+        "macd_hist_prev"
+    )
+
+    vr = safe(row, "volume_ratio", 1)
+    buy = safe(row, "buy_ratio", 0.5)
+
+    atr_exp = safe(row, "atr_expansion", 1)
+
+    # Preco abaixo das medias
+    if c < e20:
+        risk += 10
+
+    if c < e50:
+        risk += 12
+
+    if c < e200:
+        risk += 10
+
+    # Medias alinhadas para baixo
+    if e20 < e50 < e200:
+        risk += 15
+
+    # Momentum
+    if hist < 0:
+        risk += 10
+
+    if hist < hist_prev:
+        risk += 8
+
+    # RSI
+    if rsi < 40:
+        risk += 10
+
+    if rsi < 30:
+        risk += 5
+
+    # Direcao do DMI
+    if minus > plus:
+        risk += 10
+
+    if adx >= 25 and minus > plus:
+        risk += 8
+
+    # Volume vendedor
+    if vr >= 1.3 and buy < 0.45:
+        risk += 12
+
+    # Volatilidade crescente
+    if atr_exp >= 1.25:
+        risk += 8
+
+    # Divergencia baixista
+    if divergence == "BAIXISTA":
+        risk += 8
+
+    return clamp(risk)
+
+
+# ============================================================
+# SCORE DE OPORTUNIDADE LONG
+# ============================================================
+
+def opportunity_score(row, trend4h, trend1h, trend1d):
+
+    score = 0
+
+    c = safe(row, "close")
+    e20 = safe(row, "ema20")
+    e50 = safe(row, "ema50")
+
+    rsi = safe(row, "rsi", 50)
+    adx = safe(row, "adx")
+
+    plus = safe(row, "plus_di")
+    minus = safe(row, "minus_di")
+
+    hist = safe(row, "macd_hist")
+    hist_prev = safe(row, "macd_hist_prev")
+
+    vr = safe(row, "volume_ratio", 1)
+    buy = safe(row, "buy_ratio", 0.5)
+
+    # Contexto maior
+    if is_bullish(trend1d):
+        score += 15
+
+    if is_bullish(trend4h):
+        score += 20
+
+    if is_bullish(trend1h):
+        score += 15
+
+    # Estrutura
+    if c > e20:
+        score += 10
+
+    if e20 > e50:
+        score += 10
+
+    # Momentum
+    if hist > 0:
+        score += 10
+
+    if hist > hist_prev:
+        score += 5
+
+    # RSI em faixa construtiva
+    if 45 <= rsi <= 68:
+        score += 8
+
+    # Dominio comprador
+    if plus > minus:
+        score += 5
+
+    # Volume
+    if vr >= 1.15 and buy > 0.52:
+        score += 7
+
+    # Evitar mercado sem tendencia
+    if adx < 15:
+        score -= 5
+
+    # Evitar compra esticada
+    if rsi > 75:
+        score -= 15
+
+    return clamp(score)
+
+
+# ============================================================
+# SCORE DE RISCO DE REVERSAO
+# ============================================================
+
+def reversal_risk(row, divergence):
+
+    risk = 0
+
+    c = safe(row, "close")
+    e20 = safe(row, "ema20")
+    e50 = safe(row, "ema50")
+
+    rsi = safe(row, "rsi", 50)
+    adx = safe(row, "adx")
+
+    plus = safe(row, "plus_di")
+    minus = safe(row, "minus_di")
+
+    hist = safe(row, "macd_hist")
+    hist_prev = safe(row, "macd_hist_prev")
+
+    vr = safe(row, "volume_ratio", 1)
+    buy = safe(row, "buy_ratio", 0.5)
+
+    atr_exp = safe(row, "atr_expansion", 1)
+
+    # Perda de estrutura
+    if c < e20:
+        risk += 15
+
+    if c < e50:
+        risk += 15
+
+    # Momentum enfraquecendo
+    if hist < hist_prev:
+        risk += 15
+
+    if hist < 0:
+        risk += 10
+
+    # RSI
+    if rsi < 45:
+        risk += 10
+
+    # Pressao vendedora
+    if minus > plus:
+        risk += 15
+
+    if vr > 1.3 and buy < 0.45:
+        risk += 10
+
+    # Divergencia negativa
+    if divergence == "BAIXISTA":
+        risk += 15
+
+    # Volatilidade crescente
+    if atr_exp > 1.3:
+        risk += 5
+
+    # ADX forte com vendedores dominando
+    if adx >= 25 and minus > plus:
+        risk += 5
+
+    return clamp(risk)
+
+
+# ============================================================
+# ANALISE COMPLETA DO ATIVO
+# ============================================================
+
+def analyze_asset(asset, symbol):
+
+    data = {}
+
+    for tf, limit in TIMEFRAMES.items():
+
+        raw = get_klines(
+            symbol,
+            tf,
+            limit
+        )
+
+        data[tf] = calculate_indicators(raw)
+
+    # Ultimo candle fechado
+    rows = {
+        tf: df.iloc[-1]
+        for tf, df in data.items()
+    }
+
+    # Indicadores anteriores para medir aceleracao
+    for tf in rows:
+
+        previous = data[tf].iloc[-2]
+
+        rows[tf]["macd_hist_prev"] = safe(
+            previous,
+            "macd_hist"
+        )
+
+    r1d = rows["1d"]
+    r4h = rows["4h"]
+    r1h = rows["1h"]
+    r15 = rows["15m"]
+
+    t1d = classify_trend(r1d)
+    t4h = classify_trend(r4h)
+    t1h = classify_trend(r1h)
+    t15 = classify_trend(r15)
+
+    # Divergencias
+    div1h = detect_divergence(data["1h"])
+    div15 = detect_divergence(data["15m"])
+
+    # Scores individuais
+    risk15 = falling_risk(r15, div15)
+    risk1h = falling_risk(r1h, div1h)
+    risk4h = falling_risk(r4h, "NENHUMA")
+
+    fall_score = clamp(
+        risk15 * 0.25
+        + risk1h * 0.40
+        + risk4h * 0.35
+    )
+
+    opp_score = opportunity_score(
+        r15,
+        t4h,
+        t1h,
+        t1d
+    )
+
+    rev15 = reversal_risk(r15, div15)
+    rev1h = reversal_risk(r1h, div1h)
+
+    rev_score = clamp(
+        rev15 * 0.40
+        + rev1h * 0.60
+    )
+
+    # Preco atual e ATR operacional
+    price = get_live_price(symbol)
+
+    if price is None:
+        price = safe(r15, "close")
+
+    atr1h = safe(r1h, "atr")
+    atr15 = safe(r15, "atr")
+
+    # Suporte e resistencia
+    support, resistance = support_resistance(
+        data["1h"]
+    )
+
+    # Distancia da EMA20 em ATR
+    distance_atr = (
+        abs(price - safe(r15, "ema20")) / atr15
+        if atr15 > 0 else 999
+    )
+
+    # Confirmacao de entrada
+    long_setup = (
+        is_bullish(t1d)
+        and is_bullish(t4h)
+        and is_bullish(t1h)
+        and is_bullish(t15)
+        and opp_score >= MIN_OPPORTUNITY
+        and fall_score < 60
+        and rev_score < 60
+        and 48 <= safe(r15, "rsi", 50) <= 70
+        and distance_atr <= 1.5
+    )
+
+    # Alerta de protecao
+    protect = (
+        rev_score >= MIN_REVERSAL_ALERT
+        or (
+            fall_score >= MIN_RISK_ALERT
+            and (
+                is_bearish(t1h)
+                or is_bearish(t4h)
+            )
+        )
+    )
+
+    # Alerta de queda
+    falling = (
+        fall_score >= MIN_RISK_ALERT
+        and is_bearish(t1h)
+        and is_bearish(t15)
+    )
+
+    # Classificacao final
+    if protect:
+
+        signal = "PROTEGER"
+
+        reason = (
+            "Risco elevado de reversao negativa "
+            "ou deterioracao da estrutura."
+        )
+
+    elif falling:
+
+        signal = "ALERTA_QUEDA"
+
+        reason = (
+            "Pressao vendedora confirmada "
+            "em multiplos periodos."
+        )
+
+    elif long_setup:
+
+        signal = "LONG"
+
+        reason = (
+            "Tendencia alinhada e oportunidade "
+            "de compra confirmada."
+        )
+
+    elif opp_score >= 60 and fall_score < 60:
+
+        signal = "OBSERVAR_COMPRA"
+
+        reason = (
+            "Oportunidade em desenvolvimento. "
+            "Aguardando confirmacao."
+        )
+
+    else:
+
+        signal = "AGUARDAR"
+
+        reason = (
+            "Sem alinhamento tecnico suficiente."
+        )
+
+    # Stop e alvos estimados
+    stop = None
+    target1 = None
+    target2 = None
+
+    if atr1h > 0:
+
+        stop = price - 1.8 * atr1h
+
+        target1 = price + 1.5 * (
+            price - stop
+        )
+
+        target2 = price + 3.0 * (
+            price - stop
+        )
+
+    return {
+        "asset": asset,
+        "symbol": symbol,
+        "price": float(price),
+        "signal": signal,
+        "reason": reason,
+
+        "fall_score": fall_score,
+        "opportunity_score": opp_score,
+        "reversal_score": rev_score,
+
+        "trend_1d": t1d,
+        "trend_4h": t4h,
+        "trend_1h": t1h,
+        "trend_15m": t15,
+
+        "rsi": safe(r15, "rsi", 50),
+        "adx": safe(r15, "adx"),
+        "plus_di": safe(r15, "plus_di"),
+        "minus_di": safe(r15, "minus_di"),
+
+        "atr_pct": (
+            atr15 / price * 100
+            if price else 0
+        ),
+
+        "volume_ratio": safe(
+            r15,
+            "volume_ratio",
+            1
+        ),
+
+        "buy_ratio": safe(
+            r15,
+            "buy_ratio",
+            0.5
+        ),
+
+        "divergence_1h": div1h,
+        "divergence_15m": div15,
+
+        "support": support,
+        "resistance": resistance,
+
+        "stop": stop,
+        "target1": target1,
+        "target2": target2,
+
+        "candle_15m": int(r15["time"])
+    }
+
+
+# ============================================================
+# CLASSIFICACAO DE ALERTAS
+# ============================================================
+
+def alert_priority(signal):
+
+    priorities = {
+        "PROTEGER": 5,
+        "ALERTA_QUEDA": 5,
+        "LONG": 4,
+        "OBSERVAR_COMPRA": 3
+    }
+
+    return priorities.get(signal, 3)
+
+
+def build_message(r):
+
+    def fmt(value):
+        return f"{value:.8g}" if value is not None else "N/D"
+
+    return f"""
+TRADE RAPIDO SPOT V4
+
+ATIVO: {r['asset']}
+PRECO: {fmt(r['price'])}
+
+SINAL: {r['signal']}
+
+INDICES (0 A 100)
+
+Risco de queda: {r['fall_score']}
+Oportunidade LONG: {r['opportunity_score']}
+Risco de reversao: {r['reversal_score']}
+
+TENDENCIA MULTI-TIMEFRAME
+
+Diario: {r['trend_1d']}
+4 horas: {r['trend_4h']}
+1 hora: {r['trend_1h']}
+15 minutos: {r['trend_15m']}
+
+INDICADORES
+
+RSI: {r['rsi']:.2f}
+ADX: {r['adx']:.2f}
++DI: {r['plus_di']:.2f}
+-DI: {r['minus_di']:.2f}
+ATR: {r['atr_pct']:.2f}%
+Volume relativo: {r['volume_ratio']:.2f}
+Volume comprador agressor: {r['buy_ratio'] * 100:.1f}%
+
+DIVERGENCIAS
+
+1H: {r['divergence_1h']}
+15M: {r['divergence_15m']}
+
+NIVEIS TECNICOS
+
+Suporte observado: {fmt(r['support'])}
+Resistencia observada: {fmt(r['resistance'])}
+
+Stop tecnico estimado: {fmt(r['stop'])}
+Alvo 1 estimado: {fmt(r['target1'])}
+Alvo 2 estimado: {fmt(r['target2'])}
+
+CONTEXTO
+
+{r['reason']}
+
+ATENCAO:
+Sistema informativo.
+Nao executa ordens.
+Mercado Spot.
+Sem alavancagem.
+Stops e alvos sao referencias,
+nao garantias de execucao.
+"""
+
+
+# ============================================================
+# CONTROLE DE ALERTAS
+# ============================================================
+
+def process_signal(result, state):
+
+    asset = result["asset"]
+    signal = result["signal"]
+    candle = result["candle_15m"]
+
+    if signal in ("AGUARDAR",):
+        return
+
+    if signal == "OBSERVAR_COMPRA":
+        return
+
+    key = f"{asset}_{signal}"
+
+    last = state.get(key, {})
+
+    last_candle = last.get("candle", 0)
+
+    # Evitar alertas repetidos em candles proximos
+    candle_interval = 15 * 60 * 1000
+
+    elapsed = (
+        candle - last_candle
+    ) / candle_interval
+
+    if (
+        last_candle
+        and elapsed < ALERT_COOLDOWN_CANDLES
+    ):
+        return
+
+    message = build_message(result)
+
+    success = notify(
+        f"{signal} - {asset} - SPOT V4",
+        message,
+        alert_priority(signal)
+    )
+
+    # So registrar quando o envio funcionar
+    if success:
+
+        state[key] = {
+            "candle": candle,
+            "signal": signal,
+            "updated": datetime.now(
+                timezone.utc
+            ).isoformat()
+        }
+
+
+# ============================================================
+# RESUMO NO TERMINAL
+# ============================================================
+
+def print_result(r):
+
+    print("-" * 65)
+
+    print(
+        f"{r['asset']} | {r['signal']} | "
+        f"Preco: {r['price']:.8g}"
+    )
+
+    print(
+        f"Queda: {r['fall_score']} | "
+        f"Oportunidade: {r['opportunity_score']} | "
+        f"Reversao: {r['reversal_score']}"
+    )
+
+    print(
+        f"1D: {r['trend_1d']} | "
+        f"4H: {r['trend_4h']} | "
+        f"1H: {r['trend_1h']} | "
+        f"15M: {r['trend_15m']}"
+    )
+
+    print(
+        f"RSI: {r['rsi']:.1f} | "
+        f"ADX: {r['adx']:.1f} | "
+        f"Volume: {r['volume_ratio']:.2f}"
+    )
+
+    print(r["reason"])
+
+
+# ============================================================
+# EXECUCAO PRINCIPAL
+# ============================================================
+
+def main():
+
+    print("=" * 65)
+
+    print("TRADE RAPIDO SPOT V4")
+
+    print("Analise multi-timeframe iniciada.")
+
+    print("Mercado Spot - Sem alavancagem.")
+
+    print("=" * 65)
+
+    state = load_state()
+
+    results = []
+
+    errors = []
+
+    for asset, symbol in ASSETS.items():
+
+        try:
+
+            print(f"\nAnalisando {asset}...")
+
+            result = analyze_asset(
+                asset,
+                symbol
+            )
+
+            results.append(result)
+
+            print_result(result)
+
+            process_signal(
+                result,
+                state
+            )
+
+        except Exception as exc:
+
+            errors.append(asset)
+
+            print(
+                f"ERRO {asset}: "
+                f"{type(exc).__name__}: {exc}"
+            )
+
+    save_state(state)
+
+    print("\n" + "=" * 65)
+
+    print("RESUMO FINAL V4")
+
+    print(
+        f"Ativos analisados: "
+        f"{len(results)}/{len(ASSETS)}"
+    )
+
+    print(
+        f"Falhas: {len(errors)}"
+    )
+
+    print("=" * 65)
+
+    if results:
+
+        print(
+            "\nATIVO | QUEDA | OPORTUNIDADE | REVERSAO | SINAL"
+        )
+
+        for r in results:
+
+            print(
+                f"{r['asset']:5} | "
+                f"{r['fall_score']:5} | "
+                f"{r['opportunity_score']:12} | "
+                f"{r['reversal_score']:8} | "
+                f"{r['signal']}"
+            )
+
+
+if __name__ == "__main__":
+
+    main()
