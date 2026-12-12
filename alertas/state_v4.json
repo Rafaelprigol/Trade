@@ -1,58 +1,58 @@
 {
   "BTCUSDT": {
     "signal": "AGUARDAR",
-    "opportunity": 48,
+    "opportunity": 43,
     "risk": 60,
-    "price": 47729.27,
-    "updated_at": "2026-12-12T11:34:08.538729+00:00"
+    "price": 47692.87,
+    "updated_at": "2026-12-12T12:35:15.220324+00:00"
   },
   "ETHUSDT": {
     "signal": "AGUARDAR",
     "opportunity": 38,
-    "risk": 50,
-    "price": 1463.57,
-    "updated_at": "2026-12-12T11:34:08.989234+00:00"
+    "risk": 45,
+    "price": 1465.0,
+    "updated_at": "2026-12-12T12:35:15.675808+00:00"
   },
   "SOLUSDT": {
     "signal": "ALERTA_QUEDA",
     "opportunity": 28,
-    "risk": 100,
-    "price": 57.93,
-    "updated_at": "2026-12-12T11:34:09.437601+00:00"
+    "risk": 87,
+    "price": 58.09,
+    "updated_at": "2026-12-12T12:35:16.127754+00:00"
   },
   "AAVEUSDT": {
     "signal": "AGUARDAR",
     "opportunity": 18,
-    "risk": 80,
-    "price": 87.94,
-    "updated_at": "2026-12-12T11:34:09.886703+00:00"
+    "risk": 71,
+    "price": 87.65,
+    "updated_at": "2026-12-12T12:35:16.578883+00:00"
   },
   "NEARUSDT": {
     "signal": "ALERTA_QUEDA",
-    "opportunity": 0,
+    "opportunity": 10,
     "risk": 100,
-    "price": 2.553,
-    "updated_at": "2026-12-12T11:34:10.336173+00:00"
+    "price": 2.551,
+    "updated_at": "2026-12-12T12:35:17.029204+00:00"
   },
   "XRPUSDT": {
     "signal": "ALERTA_QUEDA",
     "opportunity": 28,
     "risk": 92,
-    "price": 0.7806,
-    "updated_at": "2026-12-12T11:34:10.785411+00:00"
+    "price": 0.7826,
+    "updated_at": "2026-12-12T12:35:17.480695+00:00"
   },
   "DOGEUSDT": {
     "signal": "ALERTA_QUEDA",
     "opportunity": 15,
     "risk": 87,
-    "price": 0.04764,
-    "updated_at": "2026-12-12T11:34:11.233843+00:00"
+    "price": 0.04769,
+    "updated_at": "2026-12-12T12:35:17.931457+00:00"
   },
   "LINKUSDT": {
     "signal": "ALERTA_QUEDA",
     "opportunity": 10,
     "risk": 97,
-    "price": 7.222,
-    "updated_at": "2026-12-12T11:34:11.683416+00:00"
+    "price": 7.226,
+    "updated_at": "2026-12-12T12:35:18.382101+00:00"
   }
 }
