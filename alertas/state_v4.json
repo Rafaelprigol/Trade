@@ -1,58 +1,58 @@
 {
   "BTCUSDT": {
     "signal": "PROTEGER",
-    "opportunity": 5,
+    "opportunity": 0,
     "risk": 100,
-    "price": 47044.04,
-    "updated_at": "2026-12-14T09:05:02.740119+00:00"
+    "price": 46954.99,
+    "updated_at": "2026-12-14T10:58:03.559468+00:00"
   },
   "ETHUSDT": {
-    "signal": "AGUARDAR",
-    "opportunity": 25,
-    "risk": 61,
-    "price": 1472.13,
-    "updated_at": "2026-12-14T09:05:03.712737+00:00"
+    "signal": "PROTEGER",
+    "opportunity": 15,
+    "risk": 90,
+    "price": 1458.65,
+    "updated_at": "2026-12-14T10:58:04.380660+00:00"
   },
   "SOLUSDT": {
     "signal": "PROTEGER",
     "opportunity": 0,
     "risk": 100,
-    "price": 57.39,
-    "updated_at": "2026-12-14T09:05:04.279754+00:00"
+    "price": 57.34,
+    "updated_at": "2026-12-14T10:58:05.076403+00:00"
   },
   "AAVEUSDT": {
     "signal": "AGUARDAR",
-    "opportunity": 20,
-    "risk": 61,
-    "price": 90.14,
-    "updated_at": "2026-12-14T09:05:04.779142+00:00"
+    "opportunity": 15,
+    "risk": 66,
+    "price": 89.94,
+    "updated_at": "2026-12-14T10:58:05.770765+00:00"
   },
   "NEARUSDT": {
-    "signal": "PROTEGER",
-    "opportunity": 5,
+    "signal": "ALERTA_QUEDA",
+    "opportunity": 20,
     "risk": 100,
-    "price": 2.493,
-    "updated_at": "2026-12-14T09:05:05.348125+00:00"
+    "price": 2.507,
+    "updated_at": "2026-12-14T10:58:06.479367+00:00"
   },
   "XRPUSDT": {
     "signal": "PROTEGER",
-    "opportunity": 20,
+    "opportunity": 15,
     "risk": 100,
-    "price": 0.7781,
-    "updated_at": "2026-12-14T09:05:05.915662+00:00"
+    "price": 0.7773,
+    "updated_at": "2026-12-14T10:58:07.174306+00:00"
   },
   "DOGEUSDT": {
     "signal": "PROTEGER",
-    "opportunity": 20,
+    "opportunity": 15,
     "risk": 100,
-    "price": 0.04755,
-    "updated_at": "2026-12-14T09:05:06.481577+00:00"
+    "price": 0.0474,
+    "updated_at": "2026-12-14T10:58:07.870997+00:00"
   },
   "LINKUSDT": {
-    "signal": "AGUARDAR",
-    "opportunity": 5,
-    "risk": 76,
-    "price": 7.222,
-    "updated_at": "2026-12-14T09:05:06.977116+00:00"
+    "signal": "PROTEGER",
+    "opportunity": 0,
+    "risk": 100,
+    "price": 7.197,
+    "updated_at": "2026-12-14T10:58:08.579590+00:00"
   }
 }
