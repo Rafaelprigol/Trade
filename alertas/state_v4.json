@@ -2,57 +2,57 @@
   "BTCUSDT": {
     "signal": "ALERTA_QUEDA",
     "opportunity": 23,
-    "risk": 100,
-    "price": 43843.67,
-    "updated_at": "2026-12-16T21:23:18.989188+00:00"
+    "risk": 92,
+    "price": 43976.55,
+    "updated_at": "2026-12-16T22:05:27.147683+00:00"
   },
   "ETHUSDT": {
     "signal": "ALERTA_QUEDA",
     "opportunity": 23,
     "risk": 100,
-    "price": 1350.8,
-    "updated_at": "2026-12-16T21:23:19.583600+00:00"
+    "price": 1350.83,
+    "updated_at": "2026-12-16T22:05:27.811566+00:00"
   },
   "SOLUSDT": {
     "signal": "ALERTA_QUEDA",
-    "opportunity": 5,
+    "opportunity": 23,
     "risk": 100,
-    "price": 53.89,
-    "updated_at": "2026-12-16T21:23:20.176155+00:00"
+    "price": 54.02,
+    "updated_at": "2026-12-16T22:05:28.476856+00:00"
   },
   "AAVEUSDT": {
     "signal": "ALERTA_QUEDA",
     "opportunity": 23,
     "risk": 100,
-    "price": 85.1,
-    "updated_at": "2026-12-16T21:23:20.767682+00:00"
+    "price": 84.96,
+    "updated_at": "2026-12-16T22:05:29.140006+00:00"
   },
   "NEARUSDT": {
     "signal": "ALERTA_QUEDA",
     "opportunity": 23,
     "risk": 100,
-    "price": 2.209,
-    "updated_at": "2026-12-16T21:23:21.361471+00:00"
+    "price": 2.218,
+    "updated_at": "2026-12-16T22:05:29.800534+00:00"
   },
   "XRPUSDT": {
     "signal": "ALERTA_QUEDA",
-    "opportunity": 15,
+    "opportunity": 23,
     "risk": 100,
-    "price": 0.7274,
-    "updated_at": "2026-12-16T21:23:21.954104+00:00"
+    "price": 0.7286,
+    "updated_at": "2026-12-16T22:05:30.462364+00:00"
   },
   "DOGEUSDT": {
     "signal": "ALERTA_QUEDA",
     "opportunity": 23,
     "risk": 100,
-    "price": 0.04348,
-    "updated_at": "2026-12-16T21:23:22.545951+00:00"
+    "price": 0.0436,
+    "updated_at": "2026-12-16T22:05:31.127876+00:00"
   },
   "LINKUSDT": {
     "signal": "ALERTA_QUEDA",
     "opportunity": 23,
     "risk": 100,
-    "price": 6.852,
-    "updated_at": "2026-12-16T21:23:23.137599+00:00"
+    "price": 6.88,
+    "updated_at": "2026-12-16T22:05:31.790864+00:00"
   }
 }
