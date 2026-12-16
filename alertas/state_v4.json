@@ -3,56 +3,56 @@
     "signal": "ALERTA_QUEDA",
     "opportunity": 23,
     "risk": 100,
-    "price": 43788.79,
-    "updated_at": "2026-12-16T20:00:25.826117+00:00"
+    "price": 43842.74,
+    "updated_at": "2026-12-16T20:42:21.451114+00:00"
   },
   "ETHUSDT": {
     "signal": "ALERTA_QUEDA",
     "opportunity": 23,
     "risk": 100,
-    "price": 1352.19,
-    "updated_at": "2026-12-16T20:00:26.316311+00:00"
+    "price": 1354.43,
+    "updated_at": "2026-12-16T20:42:21.948454+00:00"
   },
   "SOLUSDT": {
     "signal": "ALERTA_QUEDA",
     "opportunity": 5,
     "risk": 100,
-    "price": 53.84,
-    "updated_at": "2026-12-16T20:00:26.804744+00:00"
+    "price": 53.92,
+    "updated_at": "2026-12-16T20:42:22.438919+00:00"
   },
   "AAVEUSDT": {
     "signal": "ALERTA_QUEDA",
     "opportunity": 23,
     "risk": 100,
-    "price": 84.98,
-    "updated_at": "2026-12-16T20:00:27.293525+00:00"
+    "price": 85.17,
+    "updated_at": "2026-12-16T20:42:22.929414+00:00"
   },
   "NEARUSDT": {
     "signal": "ALERTA_QUEDA",
     "opportunity": 23,
     "risk": 100,
-    "price": 2.193,
-    "updated_at": "2026-12-16T20:00:27.781506+00:00"
+    "price": 2.218,
+    "updated_at": "2026-12-16T20:42:23.418939+00:00"
   },
   "XRPUSDT": {
     "signal": "ALERTA_QUEDA",
     "opportunity": 23,
     "risk": 100,
-    "price": 0.7319,
-    "updated_at": "2026-12-16T20:00:28.271448+00:00"
+    "price": 0.731,
+    "updated_at": "2026-12-16T20:42:23.908537+00:00"
   },
   "DOGEUSDT": {
     "signal": "ALERTA_QUEDA",
     "opportunity": 23,
     "risk": 100,
-    "price": 0.04363,
-    "updated_at": "2026-12-16T20:00:28.758334+00:00"
+    "price": 0.04364,
+    "updated_at": "2026-12-16T20:42:24.400459+00:00"
   },
   "LINKUSDT": {
     "signal": "ALERTA_QUEDA",
     "opportunity": 23,
     "risk": 100,
     "price": 6.887,
-    "updated_at": "2026-12-16T20:00:29.245409+00:00"
+    "updated_at": "2026-12-16T20:42:24.889991+00:00"
   }
 }
