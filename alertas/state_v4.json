@@ -1,58 +1,58 @@
 {
   "BTCUSDT": {
-    "signal": "PROTEGER",
+    "signal": "ALERTA_QUEDA",
     "opportunity": 5,
     "risk": 100,
-    "price": 42992.08,
-    "updated_at": "2026-12-16T17:23:07.459229+00:00"
+    "price": 43012.04,
+    "updated_at": "2026-12-16T17:59:03.532131+00:00"
   },
   "ETHUSDT": {
     "signal": "PROTEGER",
     "opportunity": 5,
     "risk": 100,
-    "price": 1317.2,
-    "updated_at": "2026-12-16T17:23:08.145413+00:00"
+    "price": 1320.11,
+    "updated_at": "2026-12-16T17:59:04.081658+00:00"
   },
   "SOLUSDT": {
     "signal": "PROTEGER",
     "opportunity": 5,
     "risk": 100,
-    "price": 53.73,
-    "updated_at": "2026-12-16T17:23:08.829730+00:00"
+    "price": 53.45,
+    "updated_at": "2026-12-16T17:59:04.628296+00:00"
   },
   "AAVEUSDT": {
     "signal": "ALERTA_QUEDA",
     "opportunity": 0,
     "risk": 100,
-    "price": 84.29,
-    "updated_at": "2026-12-16T17:23:09.628244+00:00"
+    "price": 84.54,
+    "updated_at": "2026-12-16T17:59:05.175596+00:00"
   },
   "NEARUSDT": {
     "signal": "ALERTA_QUEDA",
     "opportunity": 5,
     "risk": 100,
-    "price": 2.147,
-    "updated_at": "2026-12-16T17:23:10.325157+00:00"
+    "price": 2.142,
+    "updated_at": "2026-12-16T17:59:05.722389+00:00"
   },
   "XRPUSDT": {
     "signal": "PROTEGER",
-    "opportunity": 5,
+    "opportunity": 10,
     "risk": 100,
-    "price": 0.7216,
-    "updated_at": "2026-12-16T17:23:11.010227+00:00"
+    "price": 0.7198,
+    "updated_at": "2026-12-16T17:59:06.269492+00:00"
   },
   "DOGEUSDT": {
-    "signal": "PROTEGER",
+    "signal": "ALERTA_QUEDA",
     "opportunity": 5,
     "risk": 100,
-    "price": 0.04295,
-    "updated_at": "2026-12-16T17:23:11.694764+00:00"
+    "price": 0.0428,
+    "updated_at": "2026-12-16T17:59:06.856020+00:00"
   },
   "LINKUSDT": {
     "signal": "PROTEGER",
     "opportunity": 5,
     "risk": 100,
-    "price": 6.734,
-    "updated_at": "2026-12-16T17:23:12.380391+00:00"
+    "price": 6.757,
+    "updated_at": "2026-12-16T17:59:07.404393+00:00"
   }
 }
