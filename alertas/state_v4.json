@@ -1,58 +1,58 @@
 {
   "BTCUSDT": {
-    "signal": "PROTEGER",
-    "opportunity": 5,
+    "signal": "ALERTA_QUEDA",
+    "opportunity": 23,
     "risk": 100,
-    "price": 44617.22,
-    "updated_at": "2026-12-16T02:01:06.888214+00:00"
+    "price": 44839.95,
+    "updated_at": "2026-12-16T02:45:06.941996+00:00"
   },
   "ETHUSDT": {
     "signal": "ALERTA_QUEDA",
-    "opportunity": 5,
+    "opportunity": 28,
     "risk": 100,
-    "price": 1390.6,
-    "updated_at": "2026-12-16T02:01:07.466232+00:00"
+    "price": 1397.83,
+    "updated_at": "2026-12-16T02:45:07.635231+00:00"
   },
   "SOLUSDT": {
-    "signal": "PROTEGER",
-    "opportunity": 5,
+    "signal": "ALERTA_QUEDA",
+    "opportunity": 23,
     "risk": 100,
-    "price": 55.22,
-    "updated_at": "2026-12-16T02:01:08.043217+00:00"
+    "price": 55.65,
+    "updated_at": "2026-12-16T02:45:08.331489+00:00"
   },
   "AAVEUSDT": {
-    "signal": "PROTEGER",
-    "opportunity": 5,
-    "risk": 100,
-    "price": 86.05,
-    "updated_at": "2026-12-16T02:01:08.876434+00:00"
+    "signal": "ALERTA_QUEDA",
+    "opportunity": 18,
+    "risk": 96,
+    "price": 86.67,
+    "updated_at": "2026-12-16T02:45:09.031380+00:00"
   },
   "NEARUSDT": {
     "signal": "ALERTA_QUEDA",
-    "opportunity": 18,
-    "risk": 100,
-    "price": 2.362,
-    "updated_at": "2026-12-16T02:01:09.453119+00:00"
+    "opportunity": 38,
+    "risk": 96,
+    "price": 2.369,
+    "updated_at": "2026-12-16T02:45:09.720873+00:00"
   },
   "XRPUSDT": {
     "signal": "ALERTA_QUEDA",
     "opportunity": 0,
     "risk": 100,
-    "price": 0.7431,
-    "updated_at": "2026-12-16T02:01:10.032100+00:00"
+    "price": 0.7451,
+    "updated_at": "2026-12-16T02:45:10.409919+00:00"
   },
   "DOGEUSDT": {
     "signal": "ALERTA_QUEDA",
-    "opportunity": 5,
+    "opportunity": 23,
     "risk": 100,
-    "price": 0.0444,
-    "updated_at": "2026-12-16T02:01:10.608992+00:00"
+    "price": 0.04476,
+    "updated_at": "2026-12-16T02:45:11.101180+00:00"
   },
   "LINKUSDT": {
     "signal": "ALERTA_QUEDA",
-    "opportunity": 0,
+    "opportunity": 18,
     "risk": 100,
-    "price": 6.966,
-    "updated_at": "2026-12-16T02:01:11.186257+00:00"
+    "price": 7.037,
+    "updated_at": "2026-12-16T02:45:11.790184+00:00"
   }
 }
