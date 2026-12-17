@@ -1,58 +1,58 @@
 {
   "BTCUSDT": {
     "signal": "AGUARDAR",
-    "opportunity": 88,
+    "opportunity": 78,
     "risk": 44,
-    "price": 46180.28,
-    "updated_at": "2026-12-17T19:22:59.653640+00:00"
+    "price": 45974.06,
+    "updated_at": "2026-12-17T19:57:44.489907+00:00"
   },
   "ETHUSDT": {
     "signal": "AGUARDAR",
     "opportunity": 78,
-    "risk": 39,
-    "price": 1489.27,
-    "updated_at": "2026-12-17T19:23:00.097299+00:00"
+    "risk": 44,
+    "price": 1489.62,
+    "updated_at": "2026-12-17T19:57:45.082590+00:00"
   },
   "SOLUSDT": {
     "signal": "AGUARDAR",
-    "opportunity": 78,
-    "risk": 39,
-    "price": 57.85,
-    "updated_at": "2026-12-17T19:23:00.540734+00:00"
+    "opportunity": 58,
+    "risk": 45,
+    "price": 57.74,
+    "updated_at": "2026-12-17T19:57:45.678026+00:00"
   },
   "AAVEUSDT": {
     "signal": "AGUARDAR",
-    "opportunity": 88,
-    "risk": 39,
-    "price": 93.99,
-    "updated_at": "2026-12-17T19:23:00.983912+00:00"
+    "opportunity": 78,
+    "risk": 44,
+    "price": 93.9,
+    "updated_at": "2026-12-17T19:57:46.267033+00:00"
   },
   "NEARUSDT": {
     "signal": "ALERTA_QUEDA",
     "opportunity": 10,
-    "risk": 92,
-    "price": 2.331,
-    "updated_at": "2026-12-17T19:23:01.427207+00:00"
+    "risk": 100,
+    "price": 2.322,
+    "updated_at": "2026-12-17T19:57:46.854871+00:00"
   },
   "XRPUSDT": {
     "signal": "AGUARDAR",
     "opportunity": 88,
-    "risk": 44,
-    "price": 0.7779,
-    "updated_at": "2026-12-17T19:23:01.868935+00:00"
+    "risk": 39,
+    "price": 0.7807,
+    "updated_at": "2026-12-17T19:57:47.449167+00:00"
   },
   "DOGEUSDT": {
     "signal": "AGUARDAR",
     "opportunity": 78,
     "risk": 54,
-    "price": 0.04737,
-    "updated_at": "2026-12-17T19:23:02.312250+00:00"
+    "price": 0.04734,
+    "updated_at": "2026-12-17T19:57:48.040121+00:00"
   },
   "LINKUSDT": {
     "signal": "AGUARDAR",
     "opportunity": 78,
     "risk": 59,
-    "price": 7.598,
-    "updated_at": "2026-12-17T19:23:02.754346+00:00"
+    "price": 7.626,
+    "updated_at": "2026-12-17T19:57:48.631447+00:00"
   }
 }
