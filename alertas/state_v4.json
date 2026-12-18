@@ -1,58 +1,58 @@
 {
   "BTCUSDT": {
     "signal": "ALERTA_QUEDA",
-    "opportunity": 5,
+    "opportunity": 10,
     "risk": 92,
-    "price": 45275.71,
-    "updated_at": "2026-12-18T01:00:19.724368+00:00"
+    "price": 45368.59,
+    "updated_at": "2026-12-18T01:53:34.662146+00:00"
   },
   "ETHUSDT": {
     "signal": "AGUARDAR",
     "opportunity": 40,
     "risk": 60,
-    "price": 1453.02,
-    "updated_at": "2026-12-18T01:00:20.214069+00:00"
+    "price": 1453.47,
+    "updated_at": "2026-12-18T01:53:35.157135+00:00"
   },
   "SOLUSDT": {
     "signal": "PROTEGER",
     "opportunity": 20,
-    "risk": 97,
-    "price": 56.52,
-    "updated_at": "2026-12-18T01:00:20.700459+00:00"
+    "risk": 92,
+    "price": 56.36,
+    "updated_at": "2026-12-18T01:53:35.650977+00:00"
   },
   "AAVEUSDT": {
     "signal": "AGUARDAR",
     "opportunity": 40,
     "risk": 39,
-    "price": 92.48,
-    "updated_at": "2026-12-18T01:00:21.187917+00:00"
+    "price": 92.32,
+    "updated_at": "2026-12-18T01:53:36.142324+00:00"
   },
   "NEARUSDT": {
     "signal": "PROTEGER",
     "opportunity": 0,
     "risk": 100,
-    "price": 2.26,
-    "updated_at": "2026-12-18T01:00:21.673564+00:00"
+    "price": 2.264,
+    "updated_at": "2026-12-18T01:53:36.634615+00:00"
   },
   "XRPUSDT": {
     "signal": "AGUARDAR",
     "opportunity": 40,
     "risk": 60,
-    "price": 0.7733,
-    "updated_at": "2026-12-18T01:00:22.159455+00:00"
+    "price": 0.7734,
+    "updated_at": "2026-12-18T01:53:37.127127+00:00"
   },
   "DOGEUSDT": {
     "signal": "AGUARDAR",
     "opportunity": 20,
-    "risk": 76,
-    "price": 0.04634,
-    "updated_at": "2026-12-18T01:00:22.644830+00:00"
+    "risk": 66,
+    "price": 0.04643,
+    "updated_at": "2026-12-18T01:53:37.620908+00:00"
   },
   "LINKUSDT": {
     "signal": "AGUARDAR",
-    "opportunity": 68,
-    "risk": 49,
-    "price": 7.572,
-    "updated_at": "2026-12-18T01:00:23.131116+00:00"
+    "opportunity": 78,
+    "risk": 39,
+    "price": 7.598,
+    "updated_at": "2026-12-18T01:53:38.114316+00:00"
   }
 }
