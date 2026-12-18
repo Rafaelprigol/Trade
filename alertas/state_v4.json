@@ -3,56 +3,56 @@
     "signal": "AGUARDAR",
     "opportunity": 53,
     "risk": 45,
-    "price": 45722.34,
-    "updated_at": "2026-12-18T23:03:27.816675+00:00"
+    "price": 45733.51,
+    "updated_at": "2026-12-18T23:33:47.092337+00:00"
   },
   "ETHUSDT": {
     "signal": "AGUARDAR",
-    "opportunity": 88,
-    "risk": 39,
-    "price": 1519.89,
-    "updated_at": "2026-12-18T23:03:28.395451+00:00"
+    "opportunity": 78,
+    "risk": 44,
+    "price": 1518.27,
+    "updated_at": "2026-12-18T23:33:47.785305+00:00"
   },
   "SOLUSDT": {
     "signal": "AGUARDAR",
     "opportunity": 78,
-    "risk": 39,
-    "price": 57.77,
-    "updated_at": "2026-12-18T23:03:28.972921+00:00"
+    "risk": 44,
+    "price": 57.81,
+    "updated_at": "2026-12-18T23:33:48.479606+00:00"
   },
   "AAVEUSDT": {
     "signal": "AGUARDAR",
-    "opportunity": 85,
+    "opportunity": 88,
     "risk": 18,
-    "price": 97.04,
-    "updated_at": "2026-12-18T23:03:29.554867+00:00"
+    "price": 96.9,
+    "updated_at": "2026-12-18T23:33:49.173020+00:00"
   },
   "NEARUSDT": {
     "signal": "AGUARDAR",
     "opportunity": 43,
-    "risk": 65,
-    "price": 2.345,
-    "updated_at": "2026-12-18T23:03:30.145530+00:00"
+    "risk": 60,
+    "price": 2.344,
+    "updated_at": "2026-12-18T23:33:49.867067+00:00"
   },
   "XRPUSDT": {
     "signal": "AGUARDAR",
     "opportunity": 73,
     "risk": 44,
-    "price": 0.7706,
-    "updated_at": "2026-12-18T23:03:30.742346+00:00"
+    "price": 0.7711,
+    "updated_at": "2026-12-18T23:33:50.560266+00:00"
   },
   "DOGEUSDT": {
     "signal": "AGUARDAR",
     "opportunity": 78,
     "risk": 44,
-    "price": 0.04791,
-    "updated_at": "2026-12-18T23:03:31.319137+00:00"
+    "price": 0.04786,
+    "updated_at": "2026-12-18T23:33:51.255149+00:00"
   },
   "LINKUSDT": {
     "signal": "AGUARDAR",
     "opportunity": 83,
-    "risk": 44,
-    "price": 7.784,
-    "updated_at": "2026-12-18T23:03:31.896888+00:00"
+    "risk": 39,
+    "price": 7.815,
+    "updated_at": "2026-12-18T23:33:51.949190+00:00"
   }
 }
