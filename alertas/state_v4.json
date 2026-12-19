@@ -3,56 +3,56 @@
     "signal": "AGUARDAR",
     "opportunity": 53,
     "risk": 45,
-    "price": 45733.51,
-    "updated_at": "2026-12-18T23:33:47.092337+00:00"
+    "price": 45741.63,
+    "updated_at": "2026-12-19T00:05:17.615161+00:00"
   },
   "ETHUSDT": {
     "signal": "AGUARDAR",
     "opportunity": 78,
-    "risk": 44,
-    "price": 1518.27,
-    "updated_at": "2026-12-18T23:33:47.785305+00:00"
+    "risk": 23,
+    "price": 1515.79,
+    "updated_at": "2026-12-19T00:05:18.311795+00:00"
   },
   "SOLUSDT": {
     "signal": "AGUARDAR",
     "opportunity": 78,
-    "risk": 44,
-    "price": 57.81,
-    "updated_at": "2026-12-18T23:33:48.479606+00:00"
+    "risk": 39,
+    "price": 57.73,
+    "updated_at": "2026-12-19T00:05:19.007122+00:00"
   },
   "AAVEUSDT": {
     "signal": "AGUARDAR",
-    "opportunity": 88,
-    "risk": 18,
-    "price": 96.9,
-    "updated_at": "2026-12-18T23:33:49.173020+00:00"
+    "opportunity": 100,
+    "risk": 9,
+    "price": 96.42,
+    "updated_at": "2026-12-19T00:05:19.701219+00:00"
   },
   "NEARUSDT": {
     "signal": "AGUARDAR",
-    "opportunity": 43,
-    "risk": 60,
-    "price": 2.344,
-    "updated_at": "2026-12-18T23:33:49.867067+00:00"
+    "opportunity": 58,
+    "risk": 65,
+    "price": 2.356,
+    "updated_at": "2026-12-19T00:05:20.396350+00:00"
   },
   "XRPUSDT": {
     "signal": "AGUARDAR",
     "opportunity": 73,
     "risk": 44,
-    "price": 0.7711,
-    "updated_at": "2026-12-18T23:33:50.560266+00:00"
+    "price": 0.7707,
+    "updated_at": "2026-12-19T00:05:21.090871+00:00"
   },
   "DOGEUSDT": {
     "signal": "AGUARDAR",
     "opportunity": 78,
     "risk": 44,
-    "price": 0.04786,
-    "updated_at": "2026-12-18T23:33:51.255149+00:00"
+    "price": 0.04793,
+    "updated_at": "2026-12-19T00:05:21.786870+00:00"
   },
   "LINKUSDT": {
     "signal": "AGUARDAR",
     "opportunity": 83,
-    "risk": 39,
-    "price": 7.815,
-    "updated_at": "2026-12-18T23:33:51.949190+00:00"
+    "risk": 18,
+    "price": 7.839,
+    "updated_at": "2026-12-19T00:05:22.481781+00:00"
   }
 }
