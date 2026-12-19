@@ -3,56 +3,56 @@
     "signal": "AGUARDAR",
     "opportunity": 78,
     "risk": 44,
-    "price": 46973.29,
-    "updated_at": "2026-12-19T05:54:00.537129+00:00"
+    "price": 46964.8,
+    "updated_at": "2026-12-19T06:34:59.216882+00:00"
   },
   "ETHUSDT": {
     "signal": "AGUARDAR",
     "opportunity": 78,
-    "risk": 23,
-    "price": 1559.03,
-    "updated_at": "2026-12-19T05:54:01.206154+00:00"
+    "risk": 18,
+    "price": 1564.41,
+    "updated_at": "2026-12-19T06:34:59.889520+00:00"
   },
   "SOLUSDT": {
     "signal": "AGUARDAR",
     "opportunity": 70,
-    "risk": 39,
-    "price": 60.05,
-    "updated_at": "2026-12-19T05:54:01.872175+00:00"
+    "risk": 44,
+    "price": 60.14,
+    "updated_at": "2026-12-19T06:35:00.590703+00:00"
   },
   "AAVEUSDT": {
     "signal": "AGUARDAR",
-    "opportunity": 95,
+    "opportunity": 85,
     "risk": 30,
-    "price": 96.12,
-    "updated_at": "2026-12-19T05:54:02.538037+00:00"
+    "price": 96.36,
+    "updated_at": "2026-12-19T06:35:02.470505+00:00"
   },
   "NEARUSDT": {
     "signal": "AGUARDAR",
     "opportunity": 78,
-    "risk": 54,
-    "price": 2.446,
-    "updated_at": "2026-12-19T05:54:03.203372+00:00"
+    "risk": 59,
+    "price": 2.436,
+    "updated_at": "2026-12-19T06:35:03.509211+00:00"
   },
   "XRPUSDT": {
     "signal": "AGUARDAR",
     "opportunity": 78,
     "risk": 44,
-    "price": 0.7912,
-    "updated_at": "2026-12-19T05:54:03.870641+00:00"
+    "price": 0.7915,
+    "updated_at": "2026-12-19T06:35:04.182603+00:00"
   },
   "DOGEUSDT": {
     "signal": "AGUARDAR",
-    "opportunity": 78,
-    "risk": 44,
-    "price": 0.04942,
-    "updated_at": "2026-12-19T05:54:04.537450+00:00"
+    "opportunity": 70,
+    "risk": 39,
+    "price": 0.04986,
+    "updated_at": "2026-12-19T06:35:04.854307+00:00"
   },
   "LINKUSDT": {
     "signal": "AGUARDAR",
-    "opportunity": 78,
-    "risk": 18,
-    "price": 7.984,
-    "updated_at": "2026-12-19T05:54:05.203272+00:00"
+    "opportunity": 58,
+    "risk": 29,
+    "price": 7.969,
+    "updated_at": "2026-12-19T06:35:05.527724+00:00"
   }
 }
