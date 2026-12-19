@@ -2,57 +2,57 @@
   "BTCUSDT": {
     "signal": "AGUARDAR",
     "opportunity": 78,
-    "risk": 39,
-    "price": 47207.56,
-    "updated_at": "2026-12-19T13:10:59.793118+00:00"
+    "risk": 44,
+    "price": 47228.32,
+    "updated_at": "2026-12-19T13:50:13.706850+00:00"
   },
   "ETHUSDT": {
     "signal": "AGUARDAR",
     "opportunity": 40,
     "risk": 34,
-    "price": 1563.23,
-    "updated_at": "2026-12-19T13:11:00.343860+00:00"
+    "price": 1559.76,
+    "updated_at": "2026-12-19T13:50:14.159393+00:00"
   },
   "SOLUSDT": {
     "signal": "AGUARDAR",
-    "opportunity": 78,
-    "risk": 39,
-    "price": 60.25,
-    "updated_at": "2026-12-19T13:11:00.891581+00:00"
+    "opportunity": 58,
+    "risk": 55,
+    "price": 60.14,
+    "updated_at": "2026-12-19T13:50:14.609502+00:00"
   },
   "AAVEUSDT": {
     "signal": "AGUARDAR",
     "opportunity": 85,
     "risk": 30,
-    "price": 96.2,
-    "updated_at": "2026-12-19T13:11:01.439751+00:00"
+    "price": 96.05,
+    "updated_at": "2026-12-19T13:50:15.058781+00:00"
   },
   "NEARUSDT": {
     "signal": "AGUARDAR",
-    "opportunity": 20,
+    "opportunity": 25,
     "risk": 76,
-    "price": 2.409,
-    "updated_at": "2026-12-19T13:11:01.986282+00:00"
+    "price": 2.389,
+    "updated_at": "2026-12-19T13:50:15.513068+00:00"
   },
   "XRPUSDT": {
     "signal": "AGUARDAR",
-    "opportunity": 78,
-    "risk": 54,
-    "price": 0.797,
-    "updated_at": "2026-12-19T13:11:02.533244+00:00"
+    "opportunity": 50,
+    "risk": 55,
+    "price": 0.7935,
+    "updated_at": "2026-12-19T13:50:15.965527+00:00"
   },
   "DOGEUSDT": {
     "signal": "AGUARDAR",
-    "opportunity": 50,
-    "risk": 60,
-    "price": 0.04998,
-    "updated_at": "2026-12-19T13:11:03.081000+00:00"
+    "opportunity": 58,
+    "risk": 50,
+    "price": 0.05005,
+    "updated_at": "2026-12-19T13:50:16.417730+00:00"
   },
   "LINKUSDT": {
     "signal": "AGUARDAR",
-    "opportunity": 68,
+    "opportunity": 83,
     "risk": 18,
-    "price": 7.999,
-    "updated_at": "2026-12-19T13:11:03.627203+00:00"
+    "price": 8.018,
+    "updated_at": "2026-12-19T13:50:16.868353+00:00"
   }
 }
