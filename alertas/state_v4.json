@@ -3,56 +3,56 @@
     "signal": "AGUARDAR",
     "opportunity": 78,
     "risk": 39,
-    "price": 47183.98,
-    "updated_at": "2026-12-19T12:17:47.449300+00:00"
+    "price": 47207.56,
+    "updated_at": "2026-12-19T13:10:59.793118+00:00"
   },
   "ETHUSDT": {
     "signal": "AGUARDAR",
     "opportunity": 40,
     "risk": 34,
-    "price": 1563.37,
-    "updated_at": "2026-12-19T12:17:48.077238+00:00"
+    "price": 1563.23,
+    "updated_at": "2026-12-19T13:11:00.343860+00:00"
   },
   "SOLUSDT": {
     "signal": "AGUARDAR",
     "opportunity": 78,
     "risk": 39,
-    "price": 60.4,
-    "updated_at": "2026-12-19T12:17:48.702997+00:00"
+    "price": 60.25,
+    "updated_at": "2026-12-19T13:11:00.891581+00:00"
   },
   "AAVEUSDT": {
     "signal": "AGUARDAR",
     "opportunity": 85,
-    "risk": 15,
-    "price": 96.12,
-    "updated_at": "2026-12-19T12:17:49.327479+00:00"
+    "risk": 30,
+    "price": 96.2,
+    "updated_at": "2026-12-19T13:11:01.439751+00:00"
   },
   "NEARUSDT": {
     "signal": "AGUARDAR",
-    "opportunity": 40,
-    "risk": 70,
-    "price": 2.417,
-    "updated_at": "2026-12-19T12:17:49.951974+00:00"
+    "opportunity": 20,
+    "risk": 76,
+    "price": 2.409,
+    "updated_at": "2026-12-19T13:11:01.986282+00:00"
   },
   "XRPUSDT": {
     "signal": "AGUARDAR",
     "opportunity": 78,
-    "risk": 39,
-    "price": 0.798,
-    "updated_at": "2026-12-19T12:17:50.578571+00:00"
+    "risk": 54,
+    "price": 0.797,
+    "updated_at": "2026-12-19T13:11:02.533244+00:00"
   },
   "DOGEUSDT": {
     "signal": "AGUARDAR",
-    "opportunity": 58,
-    "risk": 45,
-    "price": 0.05012,
-    "updated_at": "2026-12-19T12:17:51.204722+00:00"
+    "opportunity": 50,
+    "risk": 60,
+    "price": 0.04998,
+    "updated_at": "2026-12-19T13:11:03.081000+00:00"
   },
   "LINKUSDT": {
     "signal": "AGUARDAR",
-    "opportunity": 40,
-    "risk": 34,
-    "price": 7.985,
-    "updated_at": "2026-12-19T12:17:51.834016+00:00"
+    "opportunity": 68,
+    "risk": 18,
+    "price": 7.999,
+    "updated_at": "2026-12-19T13:11:03.627203+00:00"
   }
 }
