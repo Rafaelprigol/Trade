@@ -3,56 +3,56 @@
     "signal": "AGUARDAR",
     "opportunity": 68,
     "risk": 39,
-    "price": 47116.32,
-    "updated_at": "2026-12-19T23:34:50.286247+00:00"
+    "price": 47123.23,
+    "updated_at": "2026-12-19T23:59:17.903896+00:00"
   },
   "ETHUSDT": {
     "signal": "AGUARDAR",
-    "opportunity": 68,
+    "opportunity": 78,
     "risk": 18,
-    "price": 1563.58,
-    "updated_at": "2026-12-19T23:34:50.979412+00:00"
+    "price": 1565.64,
+    "updated_at": "2026-12-19T23:59:18.459243+00:00"
   },
   "SOLUSDT": {
     "signal": "AGUARDAR",
     "opportunity": 78,
-    "risk": 39,
-    "price": 60.34,
-    "updated_at": "2026-12-19T23:34:51.671908+00:00"
+    "risk": 44,
+    "price": 60.45,
+    "updated_at": "2026-12-19T23:59:19.011010+00:00"
   },
   "AAVEUSDT": {
     "signal": "AGUARDAR",
-    "opportunity": 88,
+    "opportunity": 93,
     "risk": 18,
-    "price": 96.35,
-    "updated_at": "2026-12-19T23:34:52.363282+00:00"
+    "price": 96.56,
+    "updated_at": "2026-12-19T23:59:19.560179+00:00"
   },
   "NEARUSDT": {
     "signal": "AGUARDAR",
     "opportunity": 63,
-    "risk": 54,
-    "price": 2.44,
-    "updated_at": "2026-12-19T23:34:53.054105+00:00"
+    "risk": 59,
+    "price": 2.43,
+    "updated_at": "2026-12-19T23:59:20.109816+00:00"
   },
   "XRPUSDT": {
     "signal": "AGUARDAR",
     "opportunity": 68,
     "risk": 39,
-    "price": 0.7938,
-    "updated_at": "2026-12-19T23:34:53.746504+00:00"
+    "price": 0.795,
+    "updated_at": "2026-12-19T23:59:20.664700+00:00"
   },
   "DOGEUSDT": {
     "signal": "AGUARDAR",
-    "opportunity": 83,
+    "opportunity": 78,
     "risk": 39,
-    "price": 0.05011,
-    "updated_at": "2026-12-19T23:34:54.437693+00:00"
+    "price": 0.05023,
+    "updated_at": "2026-12-19T23:59:21.216828+00:00"
   },
   "LINKUSDT": {
     "signal": "AGUARDAR",
-    "opportunity": 15,
-    "risk": 40,
-    "price": 7.903,
-    "updated_at": "2026-12-19T23:34:55.128982+00:00"
+    "opportunity": 23,
+    "risk": 45,
+    "price": 7.911,
+    "updated_at": "2026-12-19T23:59:21.767671+00:00"
   }
 }
