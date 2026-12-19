@@ -3,56 +3,56 @@
     "signal": "AGUARDAR",
     "opportunity": 40,
     "risk": 50,
-    "price": 46991.25,
-    "updated_at": "2026-12-19T20:30:05.022539+00:00"
+    "price": 46987.91,
+    "updated_at": "2026-12-19T21:01:32.220912+00:00"
   },
   "ETHUSDT": {
     "signal": "AGUARDAR",
-    "opportunity": 20,
-    "risk": 35,
-    "price": 1547.12,
-    "updated_at": "2026-12-19T20:30:05.623747+00:00"
+    "opportunity": 40,
+    "risk": 29,
+    "price": 1549.35,
+    "updated_at": "2026-12-19T21:01:32.918988+00:00"
   },
   "SOLUSDT": {
     "signal": "AGUARDAR",
-    "opportunity": 40,
-    "risk": 50,
-    "price": 59.82,
-    "updated_at": "2026-12-19T20:30:06.221675+00:00"
+    "opportunity": 60,
+    "risk": 44,
+    "price": 59.9,
+    "updated_at": "2026-12-19T21:01:33.613817+00:00"
   },
   "AAVEUSDT": {
     "signal": "AGUARDAR",
     "opportunity": 38,
     "risk": 35,
-    "price": 95.6,
-    "updated_at": "2026-12-19T20:30:06.820667+00:00"
+    "price": 95.74,
+    "updated_at": "2026-12-19T21:01:34.309356+00:00"
   },
   "NEARUSDT": {
     "signal": "AGUARDAR",
     "opportunity": 13,
     "risk": 66,
-    "price": 2.391,
-    "updated_at": "2026-12-19T20:30:07.419574+00:00"
+    "price": 2.388,
+    "updated_at": "2026-12-19T21:01:35.004627+00:00"
   },
   "XRPUSDT": {
     "signal": "AGUARDAR",
-    "opportunity": 40,
-    "risk": 50,
-    "price": 0.79,
-    "updated_at": "2026-12-19T20:30:08.017162+00:00"
+    "opportunity": 20,
+    "risk": 66,
+    "price": 0.7898,
+    "updated_at": "2026-12-19T21:01:35.701034+00:00"
   },
   "DOGEUSDT": {
     "signal": "AGUARDAR",
     "opportunity": 40,
-    "risk": 55,
-    "price": 0.04966,
-    "updated_at": "2026-12-19T20:30:08.616792+00:00"
+    "risk": 60,
+    "price": 0.04962,
+    "updated_at": "2026-12-19T21:01:36.397769+00:00"
   },
   "LINKUSDT": {
     "signal": "PROTEGER",
     "opportunity": 20,
     "risk": 55,
-    "price": 7.861,
-    "updated_at": "2026-12-19T20:30:09.215167+00:00"
+    "price": 7.875,
+    "updated_at": "2026-12-19T21:01:37.092771+00:00"
   }
 }
