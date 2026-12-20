@@ -2,57 +2,57 @@
   "BTCUSDT": {
     "signal": "PROTEGER",
     "opportunity": 15,
-    "risk": 71,
-    "price": 46445.0,
-    "updated_at": "2026-12-20T04:21:44.427668+00:00"
+    "risk": 90,
+    "price": 46398.99,
+    "updated_at": "2026-12-20T05:01:53.601506+00:00"
   },
   "ETHUSDT": {
     "signal": "PROTEGER",
     "opportunity": 20,
     "risk": 50,
-    "price": 1546.62,
-    "updated_at": "2026-12-20T04:21:45.157238+00:00"
+    "price": 1544.88,
+    "updated_at": "2026-12-20T05:01:54.100537+00:00"
   },
   "SOLUSDT": {
     "signal": "PROTEGER",
     "opportunity": 20,
     "risk": 76,
-    "price": 59.38,
-    "updated_at": "2026-12-20T04:21:45.612254+00:00"
+    "price": 59.28,
+    "updated_at": "2026-12-20T05:01:54.600310+00:00"
   },
   "AAVEUSDT": {
     "signal": "PROTEGER",
     "opportunity": 30,
-    "risk": 64,
-    "price": 95.17,
-    "updated_at": "2026-12-20T04:21:46.066422+00:00"
+    "risk": 69,
+    "price": 95.28,
+    "updated_at": "2026-12-20T05:01:55.096775+00:00"
   },
   "NEARUSDT": {
     "signal": "PROTEGER",
     "opportunity": 15,
-    "risk": 86,
-    "price": 2.383,
-    "updated_at": "2026-12-20T04:21:46.523486+00:00"
+    "risk": 100,
+    "price": 2.373,
+    "updated_at": "2026-12-20T05:01:55.593221+00:00"
   },
   "XRPUSDT": {
     "signal": "PROTEGER",
     "opportunity": 15,
     "risk": 90,
-    "price": 0.7816,
-    "updated_at": "2026-12-20T04:21:46.978364+00:00"
+    "price": 0.7818,
+    "updated_at": "2026-12-20T05:01:56.088232+00:00"
   },
   "DOGEUSDT": {
-    "signal": "PROTEGER",
+    "signal": "AGUARDAR",
     "opportunity": 20,
-    "risk": 50,
-    "price": 0.04934,
-    "updated_at": "2026-12-20T04:21:47.432899+00:00"
+    "risk": 55,
+    "price": 0.04944,
+    "updated_at": "2026-12-20T05:01:56.585280+00:00"
   },
   "LINKUSDT": {
-    "signal": "PROTEGER",
-    "opportunity": 15,
-    "risk": 55,
-    "price": 7.838,
-    "updated_at": "2026-12-20T04:21:47.886750+00:00"
+    "signal": "AGUARDAR",
+    "opportunity": 20,
+    "risk": 40,
+    "price": 7.844,
+    "updated_at": "2026-12-20T05:01:57.080606+00:00"
   }
 }
