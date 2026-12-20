@@ -1,58 +1,58 @@
 {
   "BTCUSDT": {
-    "signal": "AGUARDAR",
-    "opportunity": 20,
-    "risk": 75,
-    "price": 46404.74,
-    "updated_at": "2026-12-20T10:29:15.223613+00:00"
+    "signal": "PROTEGER",
+    "opportunity": 15,
+    "risk": 85,
+    "price": 46389.37,
+    "updated_at": "2026-12-20T11:00:50.339618+00:00"
   },
   "ETHUSDT": {
     "signal": "AGUARDAR",
     "opportunity": 15,
-    "risk": 40,
-    "price": 1549.61,
-    "updated_at": "2026-12-20T10:29:15.916508+00:00"
+    "risk": 45,
+    "price": 1547.3,
+    "updated_at": "2026-12-20T11:00:50.781298+00:00"
   },
   "SOLUSDT": {
     "signal": "AGUARDAR",
-    "opportunity": 28,
-    "risk": 61,
-    "price": 59.7,
-    "updated_at": "2026-12-20T10:29:16.606770+00:00"
+    "opportunity": 15,
+    "risk": 66,
+    "price": 59.62,
+    "updated_at": "2026-12-20T11:00:51.222309+00:00"
   },
   "AAVEUSDT": {
     "signal": "AGUARDAR",
-    "opportunity": 33,
-    "risk": 30,
-    "price": 95.66,
-    "updated_at": "2026-12-20T10:29:17.296326+00:00"
+    "opportunity": 25,
+    "risk": 54,
+    "price": 95.42,
+    "updated_at": "2026-12-20T11:00:51.662812+00:00"
   },
   "NEARUSDT": {
-    "signal": "AGUARDAR",
-    "opportunity": 15,
-    "risk": 91,
-    "price": 2.378,
-    "updated_at": "2026-12-20T10:29:17.986413+00:00"
+    "signal": "PROTEGER",
+    "opportunity": 20,
+    "risk": 100,
+    "price": 2.352,
+    "updated_at": "2026-12-20T11:00:52.174026+00:00"
   },
   "XRPUSDT": {
     "signal": "AGUARDAR",
     "opportunity": 15,
-    "risk": 75,
-    "price": 0.7827,
-    "updated_at": "2026-12-20T10:29:18.676435+00:00"
+    "risk": 80,
+    "price": 0.7821,
+    "updated_at": "2026-12-20T11:00:52.616979+00:00"
   },
   "DOGEUSDT": {
     "signal": "AGUARDAR",
-    "opportunity": 73,
-    "risk": 18,
-    "price": 0.04997,
-    "updated_at": "2026-12-20T10:29:19.367635+00:00"
+    "opportunity": 35,
+    "risk": 24,
+    "price": 0.04981,
+    "updated_at": "2026-12-20T11:00:53.066195+00:00"
   },
   "LINKUSDT": {
     "signal": "AGUARDAR",
     "opportunity": 73,
     "risk": 28,
-    "price": 7.891,
-    "updated_at": "2026-12-20T10:29:20.055610+00:00"
+    "price": 7.903,
+    "updated_at": "2026-12-20T11:00:53.506023+00:00"
   }
 }
