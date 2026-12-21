@@ -3,56 +3,56 @@
     "signal": "ALERTA_QUEDA",
     "opportunity": 5,
     "risk": 100,
-    "price": 44983.75,
-    "updated_at": "2026-12-21T13:42:41.931547+00:00"
+    "price": 45022.54,
+    "updated_at": "2026-12-21T14:33:07.081911+00:00"
   },
   "ETHUSDT": {
-    "signal": "PROTEGER",
+    "signal": "AGUARDAR",
     "opportunity": 10,
-    "risk": 79,
-    "price": 1483.58,
-    "updated_at": "2026-12-21T13:42:42.621985+00:00"
+    "risk": 69,
+    "price": 1483.52,
+    "updated_at": "2026-12-21T14:33:07.613404+00:00"
   },
   "SOLUSDT": {
     "signal": "AGUARDAR",
-    "opportunity": 5,
+    "opportunity": 10,
     "risk": 100,
-    "price": 57.68,
-    "updated_at": "2026-12-21T13:42:43.295456+00:00"
+    "price": 57.67,
+    "updated_at": "2026-12-21T14:33:08.145973+00:00"
   },
   "AAVEUSDT": {
     "signal": "PROTEGER",
     "opportunity": 15,
-    "risk": 64,
-    "price": 92.15,
-    "updated_at": "2026-12-21T13:42:43.982214+00:00"
+    "risk": 69,
+    "price": 92.53,
+    "updated_at": "2026-12-21T14:33:08.673784+00:00"
   },
   "NEARUSDT": {
     "signal": "PROTEGER",
     "opportunity": 0,
     "risk": 100,
-    "price": 2.24,
-    "updated_at": "2026-12-21T13:42:44.667492+00:00"
+    "price": 2.242,
+    "updated_at": "2026-12-21T14:33:09.203187+00:00"
   },
   "XRPUSDT": {
     "signal": "PROTEGER",
     "opportunity": 5,
     "risk": 100,
-    "price": 0.7537,
-    "updated_at": "2026-12-21T13:42:45.343360+00:00"
+    "price": 0.7513,
+    "updated_at": "2026-12-21T14:33:09.733600+00:00"
   },
   "DOGEUSDT": {
     "signal": "AGUARDAR",
-    "opportunity": 0,
+    "opportunity": 5,
     "risk": 90,
-    "price": 0.04778,
-    "updated_at": "2026-12-21T13:42:46.017393+00:00"
+    "price": 0.04783,
+    "updated_at": "2026-12-21T14:33:10.262696+00:00"
   },
   "LINKUSDT": {
     "signal": "AGUARDAR",
     "opportunity": 5,
-    "risk": 59,
-    "price": 7.712,
-    "updated_at": "2026-12-21T13:42:46.689550+00:00"
+    "risk": 54,
+    "price": 7.715,
+    "updated_at": "2026-12-21T14:33:10.790575+00:00"
   }
 }
