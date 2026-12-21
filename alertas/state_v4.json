@@ -1,58 +1,58 @@
 {
   "BTCUSDT": {
     "signal": "PROTEGER",
-    "opportunity": 5,
+    "opportunity": 10,
     "risk": 100,
-    "price": 45120.01,
-    "updated_at": "2026-12-21T11:01:56.737982+00:00"
+    "price": 45138.49,
+    "updated_at": "2026-12-21T11:49:28.132508+00:00"
   },
   "ETHUSDT": {
     "signal": "PROTEGER",
     "opportunity": 5,
-    "risk": 84,
-    "price": 1492.01,
-    "updated_at": "2026-12-21T11:01:57.405507+00:00"
+    "risk": 79,
+    "price": 1494.8,
+    "updated_at": "2026-12-21T11:49:28.589148+00:00"
   },
   "SOLUSDT": {
     "signal": "PROTEGER",
     "opportunity": 5,
-    "risk": 100,
-    "price": 57.83,
-    "updated_at": "2026-12-21T11:01:58.069908+00:00"
+    "risk": 99,
+    "price": 57.91,
+    "updated_at": "2026-12-21T11:49:29.041289+00:00"
   },
   "AAVEUSDT": {
     "signal": "AGUARDAR",
-    "opportunity": 20,
-    "risk": 54,
-    "price": 93.59,
-    "updated_at": "2026-12-21T11:01:58.734403+00:00"
+    "opportunity": 15,
+    "risk": 64,
+    "price": 93.21,
+    "updated_at": "2026-12-21T11:49:29.491681+00:00"
   },
   "NEARUSDT": {
     "signal": "PROTEGER",
     "opportunity": 0,
     "risk": 100,
-    "price": 2.25,
-    "updated_at": "2026-12-21T11:01:59.401446+00:00"
+    "price": 2.257,
+    "updated_at": "2026-12-21T11:49:29.945740+00:00"
   },
   "XRPUSDT": {
     "signal": "PROTEGER",
     "opportunity": 5,
-    "risk": 100,
-    "price": 0.7582,
-    "updated_at": "2026-12-21T11:02:00.066702+00:00"
+    "risk": 99,
+    "price": 0.7586,
+    "updated_at": "2026-12-21T11:49:30.397132+00:00"
   },
   "DOGEUSDT": {
     "signal": "PROTEGER",
     "opportunity": 0,
     "risk": 100,
-    "price": 0.04781,
-    "updated_at": "2026-12-21T11:02:00.841139+00:00"
+    "price": 0.04791,
+    "updated_at": "2026-12-21T11:49:30.848826+00:00"
   },
   "LINKUSDT": {
     "signal": "PROTEGER",
-    "opportunity": 5,
-    "risk": 69,
-    "price": 7.724,
-    "updated_at": "2026-12-21T11:02:01.506457+00:00"
+    "opportunity": 10,
+    "risk": 64,
+    "price": 7.726,
+    "updated_at": "2026-12-21T11:49:31.299956+00:00"
   }
 }
