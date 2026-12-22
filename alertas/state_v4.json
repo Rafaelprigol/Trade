@@ -1,58 +1,58 @@
 {
   "BTCUSDT": {
     "signal": "ALERTA_QUEDA",
-    "opportunity": 65,
+    "opportunity": 60,
     "risk": 87,
-    "price": 48645.1,
-    "updated_at": "2026-12-22T22:20:29.406774+00:00"
+    "price": 48415.92,
+    "updated_at": "2026-12-22T22:57:21.911048+00:00"
   },
   "ETHUSDT": {
     "signal": "AGUARDAR",
     "opportunity": 45,
     "risk": 72,
-    "price": 1566.01,
-    "updated_at": "2026-12-22T22:20:30.057664+00:00"
+    "price": 1553.01,
+    "updated_at": "2026-12-22T22:57:22.362761+00:00"
   },
   "SOLUSDT": {
     "signal": "AGUARDAR",
     "opportunity": 50,
     "risk": 72,
-    "price": 61.89,
-    "updated_at": "2026-12-22T22:20:30.707285+00:00"
+    "price": 61.34,
+    "updated_at": "2026-12-22T22:57:22.811505+00:00"
   },
   "AAVEUSDT": {
     "signal": "AGUARDAR",
-    "opportunity": 50,
-    "risk": 72,
-    "price": 94.55,
-    "updated_at": "2026-12-22T22:20:31.356256+00:00"
+    "opportunity": 45,
+    "risk": 60,
+    "price": 93.96,
+    "updated_at": "2026-12-22T22:57:23.259615+00:00"
   },
   "NEARUSDT": {
     "signal": "ALERTA_QUEDA",
-    "opportunity": 45,
+    "opportunity": 50,
     "risk": 100,
     "price": 2.273,
-    "updated_at": "2026-12-22T22:20:32.006056+00:00"
+    "updated_at": "2026-12-22T22:57:23.707460+00:00"
   },
   "XRPUSDT": {
     "signal": "ALERTA_QUEDA",
     "opportunity": 50,
-    "risk": 93,
-    "price": 0.7942,
-    "updated_at": "2026-12-22T22:20:32.655247+00:00"
+    "risk": 81,
+    "price": 0.7843,
+    "updated_at": "2026-12-22T22:57:24.157040+00:00"
   },
   "DOGEUSDT": {
     "signal": "AGUARDAR",
     "opportunity": 65,
-    "risk": 66,
-    "price": 0.05191,
-    "updated_at": "2026-12-22T22:20:33.304522+00:00"
+    "risk": 54,
+    "price": 0.05131,
+    "updated_at": "2026-12-22T22:57:24.605383+00:00"
   },
   "LINKUSDT": {
     "signal": "AGUARDAR",
     "opportunity": 50,
-    "risk": 72,
-    "price": 8.026,
-    "updated_at": "2026-12-22T22:20:33.952307+00:00"
+    "risk": 60,
+    "price": 7.957,
+    "updated_at": "2026-12-22T22:57:25.053047+00:00"
   }
 }
