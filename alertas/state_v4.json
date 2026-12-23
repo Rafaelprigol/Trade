@@ -1,58 +1,58 @@
 {
   "BTCUSDT": {
-    "signal": "PROTEGER",
-    "opportunity": 20,
-    "risk": 71,
-    "price": 46709.99,
-    "updated_at": "2026-12-23T16:21:47.667151+00:00"
+    "signal": "AGUARDAR",
+    "opportunity": 15,
+    "risk": 61,
+    "price": 46851.96,
+    "updated_at": "2026-12-23T17:15:06.307388+00:00"
   },
   "ETHUSDT": {
-    "signal": "PROTEGER",
+    "signal": "AGUARDAR",
     "opportunity": 0,
-    "risk": 64,
-    "price": 1500.37,
-    "updated_at": "2026-12-23T16:21:48.352040+00:00"
+    "risk": 40,
+    "price": 1505.69,
+    "updated_at": "2026-12-23T17:15:06.755003+00:00"
   },
   "SOLUSDT": {
     "signal": "AGUARDAR",
-    "opportunity": 15,
-    "risk": 71,
-    "price": 58.62,
-    "updated_at": "2026-12-23T16:21:49.033758+00:00"
+    "opportunity": 23,
+    "risk": 61,
+    "price": 58.73,
+    "updated_at": "2026-12-23T17:15:07.202535+00:00"
   },
   "AAVEUSDT": {
-    "signal": "PROTEGER",
-    "opportunity": 0,
-    "risk": 78,
-    "price": 89.69,
-    "updated_at": "2026-12-23T16:21:49.717300+00:00"
+    "signal": "AGUARDAR",
+    "opportunity": 18,
+    "risk": 54,
+    "price": 90.33,
+    "updated_at": "2026-12-23T17:15:07.651584+00:00"
   },
   "NEARUSDT": {
-    "signal": "PROTEGER",
-    "opportunity": 0,
+    "signal": "ALERTA_QUEDA",
+    "opportunity": 8,
     "risk": 100,
-    "price": 2.147,
-    "updated_at": "2026-12-23T16:21:50.397554+00:00"
+    "price": 2.155,
+    "updated_at": "2026-12-23T17:15:08.572563+00:00"
   },
   "XRPUSDT": {
     "signal": "ALERTA_QUEDA",
-    "opportunity": 15,
-    "risk": 77,
-    "price": 0.7618,
-    "updated_at": "2026-12-23T16:21:51.178242+00:00"
+    "opportunity": 23,
+    "risk": 72,
+    "price": 0.7639,
+    "updated_at": "2026-12-23T17:15:09.020499+00:00"
   },
   "DOGEUSDT": {
-    "signal": "PROTEGER",
+    "signal": "AGUARDAR",
     "opportunity": 30,
-    "risk": 64,
-    "price": 0.04875,
-    "updated_at": "2026-12-23T16:21:51.861483+00:00"
+    "risk": 54,
+    "price": 0.04863,
+    "updated_at": "2026-12-23T17:15:09.467902+00:00"
   },
   "LINKUSDT": {
     "signal": "AGUARDAR",
     "opportunity": 0,
-    "risk": 64,
-    "price": 7.635,
-    "updated_at": "2026-12-23T16:21:52.542294+00:00"
+    "risk": 45,
+    "price": 7.642,
+    "updated_at": "2026-12-23T17:15:09.915204+00:00"
   }
 }
