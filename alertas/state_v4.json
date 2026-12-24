@@ -1,58 +1,58 @@
 {
   "BTCUSDT": {
     "signal": "AGUARDAR",
-    "opportunity": 65,
-    "risk": 39,
-    "price": 48318.37,
-    "updated_at": "2026-12-24T12:14:25.803494+00:00"
+    "opportunity": 75,
+    "risk": 51,
+    "price": 48543.41,
+    "updated_at": "2026-12-24T13:24:19.085778+00:00"
   },
   "ETHUSDT": {
     "signal": "AGUARDAR",
     "opportunity": 100,
     "risk": 9,
-    "price": 1563.85,
-    "updated_at": "2026-12-24T12:14:26.388905+00:00"
+    "price": 1567.98,
+    "updated_at": "2026-12-24T13:24:19.581275+00:00"
   },
   "SOLUSDT": {
     "signal": "AGUARDAR",
     "opportunity": 73,
     "risk": 39,
     "price": 60.5,
-    "updated_at": "2026-12-24T12:14:26.969363+00:00"
+    "updated_at": "2026-12-24T13:24:20.072680+00:00"
   },
   "AAVEUSDT": {
     "signal": "AGUARDAR",
     "opportunity": 100,
     "risk": 9,
-    "price": 94.89,
-    "updated_at": "2026-12-24T12:14:27.554376+00:00"
+    "price": 94.42,
+    "updated_at": "2026-12-24T13:24:20.562497+00:00"
   },
   "NEARUSDT": {
     "signal": "AGUARDAR",
-    "opportunity": 70,
-    "risk": 39,
-    "price": 2.271,
-    "updated_at": "2026-12-24T12:14:28.134386+00:00"
+    "opportunity": 58,
+    "risk": 45,
+    "price": 2.26,
+    "updated_at": "2026-12-24T13:24:21.051827+00:00"
   },
   "XRPUSDT": {
     "signal": "AGUARDAR",
-    "opportunity": 78,
+    "opportunity": 83,
     "risk": 39,
-    "price": 0.7887,
-    "updated_at": "2026-12-24T12:14:28.716212+00:00"
+    "price": 0.7901,
+    "updated_at": "2026-12-24T13:24:21.546453+00:00"
   },
   "DOGEUSDT": {
     "signal": "AGUARDAR",
-    "opportunity": 65,
-    "risk": 34,
-    "price": 0.05019,
-    "updated_at": "2026-12-24T12:14:29.298569+00:00"
+    "opportunity": 93,
+    "risk": 18,
+    "price": 0.05023,
+    "updated_at": "2026-12-24T13:24:22.039944+00:00"
   },
   "LINKUSDT": {
     "signal": "AGUARDAR",
     "opportunity": 73,
     "risk": 39,
     "price": 7.895,
-    "updated_at": "2026-12-24T12:14:29.879894+00:00"
+    "updated_at": "2026-12-24T13:24:22.533290+00:00"
   }
 }
