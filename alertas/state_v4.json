@@ -3,56 +3,56 @@
     "signal": "AGUARDAR",
     "opportunity": 20,
     "risk": 40,
-    "price": 49203.48,
-    "updated_at": "2026-12-25T15:27:36.986492+00:00"
+    "price": 49463.01,
+    "updated_at": "2026-12-25T16:12:42.510505+00:00"
   },
   "ETHUSDT": {
     "signal": "AGUARDAR",
-    "opportunity": 60,
+    "opportunity": 50,
     "risk": 31,
-    "price": 1565.5,
-    "updated_at": "2026-12-25T15:27:37.589568+00:00"
+    "price": 1574.38,
+    "updated_at": "2026-12-25T16:12:43.204423+00:00"
   },
   "SOLUSDT": {
     "signal": "PROTEGER",
     "opportunity": 15,
-    "risk": 55,
-    "price": 60.82,
-    "updated_at": "2026-12-25T15:27:38.188096+00:00"
+    "risk": 50,
+    "price": 60.99,
+    "updated_at": "2026-12-25T16:12:43.897735+00:00"
   },
   "AAVEUSDT": {
-    "signal": "AGUARDAR",
-    "opportunity": 75,
-    "risk": 36,
-    "price": 94.12,
-    "updated_at": "2026-12-25T15:27:38.784562+00:00"
+    "signal": "PROTEGER",
+    "opportunity": 60,
+    "risk": 46,
+    "price": 94.6,
+    "updated_at": "2026-12-25T16:12:44.687877+00:00"
   },
   "NEARUSDT": {
     "signal": "PROTEGER",
-    "opportunity": 15,
-    "risk": 90,
-    "price": 2.21,
-    "updated_at": "2026-12-25T15:27:39.381677+00:00"
+    "opportunity": 0,
+    "risk": 100,
+    "price": 2.216,
+    "updated_at": "2026-12-25T16:12:45.379373+00:00"
   },
   "XRPUSDT": {
-    "signal": "AGUARDAR",
-    "opportunity": 50,
-    "risk": 31,
-    "price": 0.8096,
-    "updated_at": "2026-12-25T15:27:39.984039+00:00"
+    "signal": "PROTEGER",
+    "opportunity": 20,
+    "risk": 55,
+    "price": 0.8106,
+    "updated_at": "2026-12-25T16:12:46.083234+00:00"
   },
   "DOGEUSDT": {
     "signal": "PROTEGER",
-    "opportunity": 35,
-    "risk": 50,
-    "price": 0.04987,
-    "updated_at": "2026-12-25T15:27:40.724597+00:00"
+    "opportunity": 30,
+    "risk": 64,
+    "price": 0.05005,
+    "updated_at": "2026-12-25T16:12:46.774973+00:00"
   },
   "LINKUSDT": {
     "signal": "PROTEGER",
-    "opportunity": 45,
-    "risk": 55,
-    "price": 7.82,
-    "updated_at": "2026-12-25T15:27:41.324178+00:00"
+    "opportunity": 15,
+    "risk": 69,
+    "price": 7.851,
+    "updated_at": "2026-12-25T16:12:47.469625+00:00"
   }
 }
