@@ -1,58 +1,58 @@
 {
   "BTCUSDT": {
     "signal": "AGUARDAR",
-    "opportunity": 20,
-    "risk": 54,
-    "price": 48930.0,
-    "updated_at": "2026-12-26T10:29:42.634775+00:00"
+    "opportunity": 28,
+    "risk": 24,
+    "price": 49322.33,
+    "updated_at": "2026-12-26T16:37:16.136300+00:00"
   },
   "ETHUSDT": {
     "signal": "AGUARDAR",
-    "opportunity": 60,
-    "risk": 45,
-    "price": 1563.81,
-    "updated_at": "2026-12-26T10:29:43.319921+00:00"
+    "opportunity": 93,
+    "risk": 14,
+    "price": 1575.64,
+    "updated_at": "2026-12-26T16:37:16.836094+00:00"
   },
   "SOLUSDT": {
     "signal": "AGUARDAR",
     "opportunity": 15,
-    "risk": 54,
-    "price": 59.8,
-    "updated_at": "2026-12-26T10:29:44.003234+00:00"
+    "risk": 44,
+    "price": 60.04,
+    "updated_at": "2026-12-26T16:37:17.535724+00:00"
   },
   "AAVEUSDT": {
     "signal": "AGUARDAR",
-    "opportunity": 30,
-    "risk": 44,
-    "price": 93.99,
-    "updated_at": "2026-12-26T10:29:44.687024+00:00"
+    "opportunity": 100,
+    "risk": 9,
+    "price": 94.45,
+    "updated_at": "2026-12-26T16:37:18.231023+00:00"
   },
   "NEARUSDT": {
-    "signal": "PROTEGER",
-    "opportunity": 15,
-    "risk": 85,
-    "price": 2.228,
-    "updated_at": "2026-12-26T10:29:45.480800+00:00"
+    "signal": "ALERTA_QUEDA",
+    "opportunity": 5,
+    "risk": 96,
+    "price": 2.218,
+    "updated_at": "2026-12-26T16:37:18.976165+00:00"
   },
   "XRPUSDT": {
     "signal": "AGUARDAR",
-    "opportunity": 35,
-    "risk": 54,
-    "price": 0.8007,
-    "updated_at": "2026-12-26T10:29:46.164982+00:00"
+    "opportunity": 15,
+    "risk": 64,
+    "price": 0.8042,
+    "updated_at": "2026-12-26T16:37:19.672933+00:00"
   },
   "DOGEUSDT": {
     "signal": "AGUARDAR",
-    "opportunity": 20,
-    "risk": 54,
-    "price": 0.04909,
-    "updated_at": "2026-12-26T10:29:46.847202+00:00"
+    "opportunity": 30,
+    "risk": 44,
+    "price": 0.04929,
+    "updated_at": "2026-12-26T16:37:20.371117+00:00"
   },
   "LINKUSDT": {
-    "signal": "PROTEGER",
+    "signal": "AGUARDAR",
     "opportunity": 0,
-    "risk": 64,
-    "price": 7.772,
-    "updated_at": "2026-12-26T10:29:47.538142+00:00"
+    "risk": 54,
+    "price": 7.811,
+    "updated_at": "2026-12-26T16:37:21.067311+00:00"
   }
 }
