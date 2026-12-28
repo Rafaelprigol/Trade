@@ -1,58 +1,58 @@
 {
   "BTCUSDT": {
-    "signal": "AGUARDAR",
-    "opportunity": 15,
-    "risk": 40,
-    "price": 49710.94,
-    "updated_at": "2026-12-27T21:44:58.568982+00:00"
-  },
-  "ETHUSDT": {
-    "signal": "AGUARDAR",
-    "opportunity": 65,
-    "risk": 31,
-    "price": 1589.0,
-    "updated_at": "2026-12-27T21:44:59.058935+00:00"
-  },
-  "SOLUSDT": {
-    "signal": "AGUARDAR",
-    "opportunity": 0,
-    "risk": 61,
-    "price": 60.48,
-    "updated_at": "2026-12-27T21:44:59.546515+00:00"
-  },
-  "AAVEUSDT": {
-    "signal": "AGUARDAR",
-    "opportunity": 60,
-    "risk": 36,
-    "price": 95.21,
-    "updated_at": "2026-12-27T21:45:00.034683+00:00"
-  },
-  "NEARUSDT": {
-    "signal": "AGUARDAR",
-    "opportunity": 0,
-    "risk": 100,
-    "price": 2.205,
-    "updated_at": "2026-12-27T21:45:00.528990+00:00"
-  },
-  "XRPUSDT": {
     "signal": "PROTEGER",
     "opportunity": 0,
     "risk": 64,
-    "price": 0.7984,
-    "updated_at": "2026-12-27T21:45:02.302371+00:00"
+    "price": 49031.46,
+    "updated_at": "2026-12-28T01:44:11.961096+00:00"
   },
-  "DOGEUSDT": {
+  "ETHUSDT": {
+    "signal": "PROTEGER",
+    "opportunity": 45,
+    "risk": 55,
+    "price": 1571.37,
+    "updated_at": "2026-12-28T01:44:12.619741+00:00"
+  },
+  "SOLUSDT": {
+    "signal": "PROTEGER",
+    "opportunity": 0,
+    "risk": 100,
+    "price": 59.64,
+    "updated_at": "2026-12-28T01:44:13.279028+00:00"
+  },
+  "AAVEUSDT": {
     "signal": "AGUARDAR",
+    "opportunity": 15,
+    "risk": 69,
+    "price": 94.14,
+    "updated_at": "2026-12-28T01:44:13.909470+00:00"
+  },
+  "NEARUSDT": {
+    "signal": "ALERTA_QUEDA",
+    "opportunity": 0,
+    "risk": 100,
+    "price": 2.185,
+    "updated_at": "2026-12-28T01:44:14.566547+00:00"
+  },
+  "XRPUSDT": {
+    "signal": "PROTEGER",
     "opportunity": 5,
     "risk": 100,
-    "price": 0.04842,
-    "updated_at": "2026-12-27T21:45:04.351872+00:00"
+    "price": 0.7868,
+    "updated_at": "2026-12-28T01:44:15.196451+00:00"
+  },
+  "DOGEUSDT": {
+    "signal": "PROTEGER",
+    "opportunity": 10,
+    "risk": 100,
+    "price": 0.04801,
+    "updated_at": "2026-12-28T01:44:15.855502+00:00"
   },
   "LINKUSDT": {
-    "signal": "AGUARDAR",
+    "signal": "PROTEGER",
     "opportunity": 0,
-    "risk": 40,
-    "price": 7.798,
-    "updated_at": "2026-12-27T21:45:04.907699+00:00"
+    "risk": 100,
+    "price": 7.669,
+    "updated_at": "2026-12-28T01:44:16.512440+00:00"
   }
 }
